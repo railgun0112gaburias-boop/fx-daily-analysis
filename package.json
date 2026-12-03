@@ -6,6 +6,8 @@
   "description": "Daily ZAR/JPY and USD/JPY checks using the official GMO Coin Forex Public API",
   "scripts": {
     "analyze": "node src/analyze.mjs",
+    "report": "node src/run-report.mjs",
+    "check:freshness": "node src/check-report.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

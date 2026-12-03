@@ -1,7 +1,11 @@
 name: FX 5 timeframe daily report
 on:
   schedule:
-    - cron: '7 7 * * *'
+    # GitHub may delay a scheduled run. Spread collection attempts before the
+    # 08:00 JST consumer; the consumer must still verify the actual timestamps.
+    - cron: '17 5,6,7 * * *'
+      timezone: 'Asia/Tokyo'
+    - cron: '47 7 * * *'
       timezone: 'Asia/Tokyo'
   workflow_dispatch:
     inputs:
@@ -11,17 +15,23 @@ on:
         default: false
         type: boolean
   push:
+    branches: [main]
     paths:
       - 'src/**'
       - 'tests/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/daily-fx.yml'
+      - '.github/scripts/**'
+      - 'requests/refresh.json'
 permissions:
   contents: write
 concurrency:
-  group: fx-daily-report
+  group: fx-daily-report-${{ github.ref }}
   cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
 jobs:
   analyze:
     runs-on: ubuntu-latest
@@ -31,35 +41,61 @@ jobs:
     steps:
       - name: Checkout
         id: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+        with:
+          ref: ${{ github.sha }}
       - name: Mark current report attempt
-        run: echo "FX_RUN_STARTED_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
+        run: |
+          echo "FX_RUN_STARTED_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Set up Node 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0, Node 24
         with:
           node-version: '22'
+          cache: npm
       - name: Install dependencies
+        timeout-minutes: 5
         run: npm ci --no-audit --no-fund
+      - name: Restore verified historical GMO candles
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0, Node 24
+        with:
+          path: .cache/gmo/
+          key: gmo-ohlc-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gmo-ohlc-v1-${{ runner.os }}-
       - name: Install Japanese chart fonts
+        timeout-minutes: 5
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Run indicator unit tests
+        timeout-minutes: 5
         run: npm test
       - name: Fetch actual OHLC and compute indicators
         id: analysis
         timeout-minutes: 20
-        run: npm run analyze
+        run: npm run analyze 2>&1 | tee "$RUNNER_TEMP/fx-analysis.log"
       - name: Verify current report and record failures
         id: finalize
         if: always() && !cancelled() && steps.checkout.outcome == 'success'
         env:
           FX_ANALYSIS_OUTCOME: ${{ steps.analysis.outcome }}
-        run: node src/finalize-run.mjs
+        timeout-minutes: 10
+        run: node src/finalize-run.mjs 2>&1 | tee "$RUNNER_TEMP/fx-finalize.log"
       - name: Publish market data report
+        id: publish
         if: always() && !cancelled() && steps.finalize.outputs.publishable == 'true' && env.FX_QUICK_CHECK != '1' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- reports/
-          git diff --cached --quiet || (git commit -m 'Update daily FX report and run status' && git push origin HEAD:main)
+        timeout-minutes: 5
+        run: bash .github/scripts/publish-report.sh
+      - name: Preserve attempt diagnostics
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, Node 24
+        with:
+          name: fx-attempt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/fx-analysis.log
+            ${{ runner.temp }}/fx-finalize.log
+            reports/status.json
+            reports/latest.json
+            reports/latest.md
+          if-no-files-found: warn
+          retention-days: 7

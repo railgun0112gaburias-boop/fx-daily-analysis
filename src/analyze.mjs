@@ -1,101 +1,98 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createGmoClient} from './gmo-public.mjs';
-import {normalizeCandles,closedOnly,weeksFromDaily,summarize} from './indicators.mjs';
+import {createOhlcCache} from './ohlc-cache.mjs';
+import {normalizeCandles,closedOnly,weeksFromDaily,summarize,WINDOWS} from './indicators.mjs';
 import {renderAnnotatedChart} from './charts.mjs';
 import {markFreshness} from './freshness.mjs';
+import {assessQuote} from './quotes.mjs';
 
-// FX_QUICK_CHECK=1 limits data lookback for first connection test.
-// First verify that both instruments are available; a quick check is NOT the full production analysis.
-const quick=process.env.FX_QUICK_CHECK==='1';
-const now=Date.now();
-const pairs=[{symbol:'ZAR/JPY',apiSymbol:'ZAR_JPY',instrument:'zarjpy',account:'みんなのFX'},{symbol:'USD/JPY',apiSymbol:'USD_JPY',instrument:'usdjpy',account:'GMOクリック証券'}];
-const source='GMO Coin Forex Public API (BID OHLC)';
-const report={schemaVersion:2,generatedUTC:new Date(now).toISOString(),requestedCutoffUTC:new Date(now).toISOString(),source,priceType:'BID',sourceURL:'https://api.coin.z.com/fxdocs/',sourceNotice:'市場参照データはGMOコインの配信です。みんなのFX・GMOクリック証券の口座価格ではありません。過去のDukascopy系列とは接続せず、全時間足を同一ソースから再計算します。',boundaries:{m15:'UTC 00/15/30/45 minutes',h1:'UTC hour',h4:'UTC 00/04/08/12/16/20',d1:'UTC 00:00 (aggregated from verified 4-hour candles)',w1:'Monday 00:00 UTC (aggregated from UTC daily candles)'},runId:process.env.GITHUB_RUN_ID??null,runAttempt:process.env.GITHUB_RUN_ATTEMPT??null,runStartedUTC:process.env.FX_RUN_STARTED_UTC??new Date(now).toISOString(),quickCheck:quick,marketDataOnly:true,accountsNotConnected:true,pairs:{}};
-const client=createGmoClient();
-const toJst=iso=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso));
-const price=(n,s)=>typeof n==='number'&&Number.isFinite(n)?n.toFixed(s==='ZAR/JPY'?4:3):'未取得';
-const level=(p,s)=>price(p.price,s);
-await fs.rm('reports/charts',{recursive:true,force:true});
-await fs.mkdir('reports/charts',{recursive:true});
-for(const pair of pairs){
-  const frames={},errors=[],candleSets={};let completedDaily=null;
-  console.log('Fetching '+pair.symbol+' from GMO Coin public BID OHLC');
-  const fetched=await client.fetchPairCandles({symbol:pair.apiSymbol,now,quick});
-  const marketStatus=fetched.metadata?.marketStatus??'UNKNOWN';
-  for(const frame of ['m15','h1','h4','d1']){
-    try{
-      if(fetched.errors?.[frame])throw Error(fetched.errors[frame]);
-      const rows=fetched.candles[frame]??[];
-      const clean=closedOnly(normalizeCandles(rows),frame,now);
-      candleSets[frame]=clean;
-      if(frame==='d1')completedDaily=clean;
-      const result=summarize(clean,frame,now);
-      frames[frame]={...markFreshness(result,frame,marketStatus,now),source,priceType:'BID',rawCount:fetched.metadata?.rawCounts?.[frame]??rows.length,rawCountBasis:fetched.metadata?.rawCountBasis?.[frame]??'source candles',confirmedCount:clean.length};
-      if(!clean.length)errors.push(frame+': no confirmed candles');
-    }catch(e){
-      frames[frame]={status:'unavailable',error:String(e.message||e)};
-      errors.push(frame+': '+String(e.message||e));
-    }
-  }
-  if(completedDaily?.length){
-    const weeks=weeksFromDaily(completedDaily,now-120000);
-    candleSets.w1=weeks.closed;
-    frames.w1={...markFreshness(summarize(weeks.closed,'w1',now),'w1',marketStatus,now),source,priceType:'BID',formingWeek:weeks.forming};
-  }else{
-    frames.w1={status:'unavailable',error:'daily candles were not retrieved'};
-    errors.push('w1: daily candles missing');
-  }
-  report.pairs[pair.symbol]={account:pair.account,source,priceType:'BID',marketStatus,fetch:fetched.metadata,frames,charts:{},errors};
-  report.pairs[pair.symbol]._candleSets=candleSets;
-}
-// Use one generation timestamp for the JSON, Markdown and all ten images.
-report.generatedUTC=new Date().toISOString();
-for(const pair of pairs){
-  const p=report.pairs[pair.symbol],{frames,errors}=p,candleSets=p._candleSets,charts={};
-  for(const tf of ['m15','h1','h4','d1','w1']){
-    if(frames[tf]?.status!=='ok'||!candleSets[tf]?.length)continue;
-    const file='charts/'+pair.instrument+'_'+tf+'.svg';
-    try{
-      const svg=renderAnnotatedChart({symbol:pair.symbol,timeframe:tf,candles:candleSets[tf],summary:frames[tf],generatedUTC:report.generatedUTC,source:'GMOコイン公式FX公開API / BID',account:pair.account});
-      await fs.writeFile('reports/'+file,svg,'utf8');
-      charts[tf]=file;
-    }catch(e){errors.push('chart '+tf+': '+String(e.message||e));}
-  }
-  p.charts=charts;
-  delete p._candleSets;
-}
-const lines=[
-  '# FX 5時間足 データ確認（'+toJst(report.generatedUTC)+' JST）',
-  '取得元：'+report.source+'。口座情報は未連携。実際の売買価格は各社のBid/Askを使用してください。',
-  report.sourceNotice,
-  '取得開始/判定基準：'+toJst(report.requestedCutoffUTC)+' JST。画像生成：'+toJst(report.generatedUTC)+' JST。',
-  quick?'**接続テスト用の短期間データです。本番レポートとは別に扱い、40本未満の時間足は判定できません。**':'確定足のみ使用（終了後2分の確認猶予）。4時間足・日足はUTC区切り、週足は月曜日UTCで日足から集計。GMOコインのnative日足（JST06時区切り）は使用しません。'
+export const PAIRS=[
+ {symbol:'ZAR/JPY',apiSymbol:'ZAR_JPY',instrument:'zarjpy',account:'みんなのFX'},
+ {symbol:'USD/JPY',apiSymbol:'USD_JPY',instrument:'usdjpy',account:'GMOクリック証券'}
 ];
-for(const [sym,p] of Object.entries(report.pairs)){
-  lines.push('\n## '+sym+'（'+p.account+'）');
-  lines.push('分析対象口座：'+p.account+'／価格参照：GMOコイン BID／取得元市場状態：'+p.marketStatus);
-  if(p.charts.h4)lines.push('\n**注釈付き4時間足チャート（重要高安値・支持・抵抗を書き込み）**\n\n!['+sym+' 4時間足・注釈付き](./'+p.charts.h4+')\n');
-  const chartLinks=['m15','h1','h4','d1','w1'].filter(tf=>p.charts[tf]).map(tf=>'['+({m15:'15分',h1:'1時間',h4:'4時間',d1:'日足',w1:'週足'}[tf])+'](./'+p.charts[tf]+')');
-  if(chartLinks.length)lines.push('**全5時間足の注釈チャート**：'+chartLinks.join(' / '));
-  for(const frame of ['m15','h1','h4','d1','w1']){
-    const x=p.frames[frame];
-    if(x.status!=='ok'){
-      const reason=x.error||x.reason||('確定足不足 ('+(x.count??0)+'本)');
-      lines.push('- '+frame+'：未更新/判定不可（'+reason+'）'+(x.latestCloseUTC?'、最終確定 '+toJst(x.latestCloseUTC)+' JST':'')+(x.confirmedCount!==undefined?'、取得確定足 '+x.confirmedCount+'本':''));
-      continue;
-    }
-    lines.push('- '+frame+'：最新確定 '+toJst(x.latestCloseUTC)+' JST、終値 '+price(x.close,sym)+'、ダウ '+x.trend+'、RSI14 '+(x.rsi14?.toFixed(1)??'未取得')+'、MACD '+price(x.macd12269?.macd,sym)+' / signal '+price(x.macd12269?.signal,sym)+'、直近高値 '+x.importantHighs.map(v=>level(v,sym)).join(' / ')+'、直近安値 '+x.importantLows.map(v=>level(v,sym)).join(' / ')+'、支持候補 '+x.supports.map(v=>level(v,sym)).join(' / ')+'、抵抗候補 '+x.resistances.map(v=>level(v,sym)).join(' / '));
-    if(frame==='m15'&&x.ageHours>3)lines.push('  - 注意：15分足が'+x.ageHours+'時間更新されていません。休場や取得先の遅延を確認してください。');
-  }
-  if(p.errors.length)lines.push('- 取得エラー: '+p.errors.join(' / '));
+const FRAMES=['m15','h1','h4','d1','w1'];
+const SOURCE='GMO Coin Forex Public API (BID OHLC + reference BID/ASK)';
+const combine=(a=[],b=[])=>normalizeCandles([...new Map([...a,...b].map(c=>[c.timestamp,c])).values()]);
+
+export function buildPairReport(pair,fetched,rawQuote,now){
+ if(!PAIRS.some(p=>p.symbol===pair.symbol&&p.apiSymbol===pair.apiSymbol&&p.account===pair.account))throw Error('Currency/account mismatch');
+ const quoteMatches=rawQuote?.symbol===pair.apiSymbol;
+ const marketStatus=(quoteMatches?rawQuote.status:null)??fetched.metadata?.marketStatus??'UNKNOWN';
+ const ticker=assessQuote(quoteMatches?rawQuote:null,{now,marketStatus});
+ if(!quoteMatches){ticker.quality='unavailable';ticker.reason='未更新/判定不可（配信通貨ペアの不一致または未取得）';ticker.symbol=pair.apiSymbol;}
+ const frames={},formingFrames={},candleSets={},errors=[],all={};
+ for(const tf of ['m15','h1','h4','d1']){
+  try{
+   if(fetched.errors?.[tf])throw Error(fetched.errors[tf]);
+   all[tf]=combine(fetched.candles?.[tf],fetched.forming?.[tf]);
+   candleSets[tf]=closedOnly(all[tf],tf,now);
+   formingFrames[tf]={status:'unconfirmed',sourceFetchedUTC:fetched.metadata?.fetchedUTC??null,candles:all[tf].filter(c=>c.timestamp<=now&&c.timestamp+WINDOWS[tf]+120000>now)};
+   const options=ticker.quality==='ok'?{latestBid:ticker.bid,quoteTimestampUTC:ticker.timestamp}:{};
+   frames[tf]={...markFreshness(summarize(candleSets[tf],tf,now,options),tf,marketStatus,now),source:SOURCE,priceType:'BID',rawCount:fetched.metadata?.rawCounts?.[tf]??all[tf].length,rawCountBasis:fetched.metadata?.rawCountBasis?.[tf]??'native OHLC',confirmedCount:candleSets[tf].length};
+  }catch(error){frames[tf]={status:'unavailable',error:error.message};formingFrames[tf]={status:'unavailable',candles:[]};errors.push(`${tf}: ${error.message}`);}
+ }
+ if(all.d1?.length&&!fetched.errors?.d1){
+  const weeks=weeksFromDaily(all.d1,now-120000);candleSets.w1=weeks.closed;
+  formingFrames.w1={status:'unconfirmed',sourceFetchedUTC:fetched.metadata?.fetchedUTC??null,candles:weeks.forming?[weeks.forming]:[]};
+  frames.w1={...markFreshness(summarize(weeks.closed,'w1',now,ticker.quality==='ok'?{latestBid:ticker.bid,quoteTimestampUTC:ticker.timestamp}:{}),'w1',marketStatus,now),source:SOURCE,priceType:'BID',confirmedCount:weeks.closed.length};
+ }else{frames.w1={status:'unavailable',error:'daily candles were not retrieved'};formingFrames.w1={status:'unavailable',candles:[]};errors.push('w1: daily candles missing');}
+ if(!['ok','market_closed'].includes(ticker.quality))errors.push('ticker: '+ticker.reason);
+ return {account:pair.account,source:SOURCE,priceType:'BID',marketStatus,fetch:fetched.metadata,ticker,frames,formingFrames,charts:{},errors,
+  executionPrices:{analysisBasis:'BID',entry:{buy:'ASK',sell:'BID'},exit:{long:'BID',short:'ASK'},accountQuotesAvailable:false,broker:pair.account,rr:null,rrStatus:'実口座の入口・損切り・利確のBid/Ask未取得。Bidだけの値幅比を実約定RRとして扱いません。'},_candleSets:candleSets};
 }
-lines.push('\n口座残高・建玉・必要証拠金・ロスカット水準は自動取得しません。');
-await fs.mkdir('reports',{recursive:true});
-await Promise.all([
-  fs.writeFile('reports/latest.json',JSON.stringify(report,null,2)),
-  fs.writeFile('reports/latest.md',lines.join('\n')+'\n')
-]);
-console.log(lines.join('\n'));
-const gotBoth=pairs.every(p=>['m15','h1','h4','d1'].every(tf=>report.pairs[p.symbol].frames[tf].rawCount>0));
-if(!gotBoth)process.exitCode=1;
-if(!quick&&Object.values(report.pairs).some(p=>p.errors.length||Object.values(p.frames).some(x=>!['ok','market_closed'].includes(x.status))))process.exitCode=1;
+
+export async function analyze({quick=process.env.FX_QUICK_CHECK==='1',reportsDir=process.env.FX_REPORTS_DIR??(quick?'.cache/quick-report':'reports'),client=null,clock=Date.now}={}){
+ const started=clock(),env=process.env;
+ client??=createGmoClient({cache:createOhlcCache({directory:env.FX_CACHE_DIR??'.cache/gmo',clock}),clock});
+ const inputs={};
+ for(const pair of PAIRS){
+  console.log('Fetching '+pair.symbol+' (provider GMO Coin; account '+pair.account+')');
+  inputs[pair.symbol]=await client.fetchPairCandles({symbol:pair.apiSymbol,now:clock(),quick});
+ }
+ // Cold history is followed by one short refresh of current partitions. The
+ // completed historical partitions now come from the validated cache.
+ const networkCount=Object.values(inputs).reduce((n,p)=>n+(p.metadata?.networkRequests??0),0);
+ if(!quick&&(clock()-started>30000||networkCount>16)){
+  console.log('Refreshing current partitions after historical warm-up');
+  for(const pair of PAIRS)inputs[pair.symbol]=await client.fetchPairCandles({symbol:pair.apiSymbol,now:clock(),quick});
+ }
+ let quotes={},quoteError=null;
+ try{quotes=(await client.fetchTicker()).quotes;}catch(error){quoteError=error.message;}
+ const asOf=clock(),generatedUTC=new Date(asOf).toISOString();
+ let request=null;try{request=JSON.parse(await fs.readFile('requests/refresh.json','utf8'));}catch{}
+ const report={schemaVersion:3,generatedUTC,requestedCutoffUTC:generatedUTC,source:SOURCE,priceType:'BID',sourceURL:'https://api.coin.z.com/fxdocs/',
+  sourceNotice:'GMOコインの公開参照価格です。ZAR/JPYはみんなのFX、USD/JPYはGMOクリック証券の分析対象ですが、実口座の配信・スプレッドではありません。確定足による指標と形成中の足・取得時点Bid/Askを分離しています。',
+  boundaries:{m15:'UTC 00/15/30/45 minutes',h1:'UTC hour',h4:'UTC 00/04/08/12/16/20',d1:'UTC 00:00 (aggregated from native 4-hour candles)',w1:'Monday 00:00 UTC (aggregated from UTC daily candles)'},
+  session:{provider:'GMO Coin',timezone:'Asia/Tokyo',opens:'Monday 07:00',closesExclusive:'Saturday 06:00',dst:false,specialClosures:'API market status takes precedence; missing holiday candles are not invented'},
+  freshnessPolicy:{confirmationGraceSeconds:120,quoteMaxAgeSeconds:120,futureQuoteToleranceSeconds:5,recheckAtReadTime:true,maxReportAgeSecondsWhenOpen:1200},
+  snapshotNotStreaming:true,runId:env.GITHUB_RUN_ID??null,runAttempt:env.GITHUB_RUN_ATTEMPT??null,runStartedUTC:env.FX_RUN_STARTED_UTC??new Date(started).toISOString(),sourceCommit:env.GITHUB_SHA??null,
+  execution:{mode:env.GITHUB_RUN_ID?'github_actions':'on_demand_local',event:env.GITHUB_EVENT_NAME??null},refreshRequest:request,
+  quickCheck:quick,marketDataOnly:true,accountsNotConnected:true,pairs:{}};
+ await fs.rm(path.join(reportsDir,'charts'),{recursive:true,force:true});await fs.mkdir(path.join(reportsDir,'charts'),{recursive:true});
+ for(const pair of PAIRS){
+  const p=buildPairReport(pair,inputs[pair.symbol],quotes[pair.apiSymbol],asOf);
+  if(quoteError)p.errors.push('ticker fetch: '+quoteError);
+  for(const tf of FRAMES){
+   if(p.frames[tf].status!=='ok'||!p._candleSets[tf]?.length)continue;
+   const file=`charts/${pair.instrument}_${tf}.svg`;
+   try{
+    const svg=renderAnnotatedChart({symbol:pair.symbol,timeframe:tf,candles:p._candleSets[tf],summary:p.frames[tf],generatedUTC,source:'GMOコイン公開参考価格',account:pair.account,ticker:p.ticker,forming:p.formingFrames[tf].candles,marketStatus:p.marketStatus});
+    await fs.writeFile(path.join(reportsDir,file),svg);p.charts[tf]=file;
+   }catch(error){p.errors.push(`chart ${tf}: ${error.message}`);}
+  }
+  delete p._candleSets;report.pairs[pair.symbol]=p;
+ }
+ // Finalizer writes the authoritative Markdown/PNG/status after consistency
+ // checks. Never leave an old Markdown beside newly generated JSON.
+ await fs.writeFile(path.join(reportsDir,'latest.json'),JSON.stringify(report,null,2)+'\n');
+ await fs.writeFile(path.join(reportsDir,'latest.md'),`# FXレポート生成中\n\n生成UTC: ${generatedUTC}\n\n画像・整合性の最終検証前です。src/finalize-run.mjsの完了結果を確認してください。\n`);
+ const failed=Object.values(report.pairs).some(p=>p.errors.length||Object.values(p.frames).some(f=>!['ok','market_closed'].includes(f.status)));
+ console.log(JSON.stringify({generatedUTC,failed,pairs:Object.fromEntries(Object.entries(report.pairs).map(([s,p])=>[s,{quote:p.ticker,frames:Object.fromEntries(Object.entries(p.frames).map(([tf,f])=>[tf,{status:f.status,latestCloseUTC:f.latestCloseUTC}])),errors:p.errors}]))}));
+ return {report,failed};
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+ try{const result=await analyze();if(result.failed)process.exitCode=1;}catch(error){console.error('Analysis failed:',error.stack??error.message);process.exitCode=1;}
+}

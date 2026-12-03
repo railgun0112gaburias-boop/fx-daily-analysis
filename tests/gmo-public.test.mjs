@@ -118,3 +118,105 @@ test('an unaligned row outside the requested window invalidates native h4 and da
   assert.deepEqual(result.candles.h4, []);
   assert.deepEqual(result.candles.d1, []);
 });
+
+test('forming bars and the partial UTC day are separate from all confirmed series', async () => {
+  const today=Date.parse('2026-11-25T00:00:00Z');
+  const source=client(async raw=>{
+    const url=new URL(raw),interval=url.searchParams.get('interval'),date=url.searchParams.get('date');
+    if(url.pathname.endsWith('/status'))return response({status:'OPEN'});
+    if(interval==='15min'&&date==='20261125')return response([
+      apiCandle(today+15*HOUR+45*60_000),apiCandle(today+16*HOUR,151,170,148,165),apiCandle(today+16*HOUR+15*60_000,165,999,160,998)
+    ]);
+    if(interval==='1hour'&&date==='20261125')return response([
+      apiCandle(today+15*HOUR),apiCandle(today+16*HOUR,151,170,148,165),apiCandle(today+17*HOUR,165,999,160,998)
+    ]);
+    if(interval==='4hour')return response([
+      ...Array.from({length:6},(_,i)=>apiCandle(today-DAY+i*4*HOUR)),
+      ...Array.from({length:4},(_,i)=>apiCandle(today+i*4*HOUR)),
+      apiCandle(today+16*HOUR,151,170,148,165),apiCandle(today+20*HOUR,165,999,160,998)
+    ]);
+    return response([]);
+  });
+  const result=await source.fetchPairCandles({symbol:'USD_JPY',now:NOW,quick:true});
+  assert.deepEqual(result.errors,{});
+  for(const frame of ['m15','h1','h4']){
+    assert.equal(result.forming[frame].length,1);
+    assert.equal(result.forming[frame][0].timestamp,today+16*HOUR);
+    assert.equal(result.forming[frame][0].close,165);
+    assert.ok(result.candles[frame].every(row=>row.close===151));
+    assert.ok(result.candles[frame].every(row=>!result.forming[frame].some(live=>live.timestamp===row.timestamp)));
+  }
+  assert.deepEqual(result.candles.d1,[candle(today-DAY)]);
+  assert.deepEqual(result.forming.d1,[candle(today,150,170,148,165)]);
+  assert.equal(result.metadata.closedOnly,true);
+});
+
+test('historical cache is reused while current dates, current year, status and each ticker stay on the network',async()=>{
+  const records=new Map(),reads=[],writes=[],network=[];
+  const cache={
+    read:async url=>{reads.push(new URL(url));return records.get(url)??null;},
+    write:async(url,data,fetchedUTC)=>{writes.push(new URL(url));records.set(url,{data,fetchedUTC});}
+  };
+  let tickerCount=0;
+  const fetchImpl=async raw=>{
+    const url=new URL(raw);network.push(url);
+    if(url.pathname.endsWith('/status'))return response({status:'OPEN'});
+    if(url.pathname.endsWith('/ticker'))return response([{symbol:'USD_JPY',bid:String(159+(++tickerCount)/100),ask:String(159.01+tickerCount/100),timestamp:new Date(NOW).toISOString(),status:'OPEN'}]);
+    return response([]);
+  };
+  const first=client(fetchImpl,{cache});
+  const a=await first.fetchPairCandles({symbol:'USD_JPY',now:NOW});
+  const second=client(fetchImpl,{cache});
+  const b=await second.fetchPairCandles({symbol:'USD_JPY',now:NOW});
+  const tickerA=await second.fetchTicker(),tickerB=await second.fetchTicker();
+  assert.equal(a.metadata.cacheHits,0);assert.ok(b.metadata.cacheHits>0);
+  assert.ok(b.metadata.networkRequests<a.metadata.networkRequests);
+  assert.notEqual(tickerA.quotes.USD_JPY.bid,tickerB.quotes.USD_JPY.bid);
+  for(const url of [...reads,...writes]){
+    assert.ok(url.pathname.endsWith('/klines'));
+    assert.notEqual(url.searchParams.get('date'),'20261125');
+    assert.notEqual(url.searchParams.get('date'),'2026');
+  }
+  assert.ok(writes.some(url=>url.searchParams.get('date')==='2025'));
+  assert.equal(network.filter(url=>url.pathname.endsWith('/status')).length,2);
+  assert.equal(network.filter(url=>url.pathname.endsWith('/ticker')).length,2);
+  assert.equal(network.filter(url=>url.searchParams.get('interval')==='4hour'&&url.searchParams.get('date')==='2026').length,2);
+  assert.equal(tickerA.quotes.ZAR_JPY.symbol,'ZAR_JPY');
+  assert.equal(tickerA.quotes.ZAR_JPY.bid,undefined,'missing pair is not replaced with the other pair');
+});
+
+test('newly historical date and year partitions bypass cache until the final candle confirmation grace ends',async()=>{
+  for(const [base,target,interval] of [
+    ['2026-11-25T21:00:00Z','20261125','15min'],
+    ['2027-01-01T00:00:00Z','2026','4hour']
+  ]){
+    for(const seconds of [60,120]){
+      const now=Date.parse(base)+seconds*1000,reads=[],writes=[];
+      const cache={read:async raw=>{reads.push(new URL(raw));return null;},write:async raw=>{writes.push(new URL(raw));}};
+      const source=client(async raw=>response(new URL(raw).pathname.endsWith('/status')?{status:'OPEN'}:[]),{cache,clock:()=>now});
+      await source.fetchPairCandles({symbol:'USD_JPY',now,quick:true});
+      const matches=urls=>urls.some(url=>url.searchParams.get('date')===target&&url.searchParams.get('interval')===interval);
+      assert.equal(matches(reads),seconds===120,`${target} read at ${seconds}s`);
+      assert.equal(matches(writes),seconds===120,`${target} write at ${seconds}s`);
+    }
+  }
+});
+
+test('cache read and write failures are warnings and do not replace successful network OHLC',async()=>{
+  const source=client(async raw=>{
+    const url=new URL(raw);
+    if(url.pathname.endsWith('/status'))return response({status:'OPEN'});
+    if(url.searchParams.get('interval')==='15min'&&url.searchParams.get('date')==='20261124')return response([apiCandle(Date.parse('2026-11-24T15:00:00Z'))]);
+    return response([]);
+  },{cache:{read:async()=>{throw Error('cache unreadable');},write:async()=>{throw Error('disk full');}}});
+  const result=await source.fetchPairCandles({symbol:'ZAR_JPY',now:NOW,quick:true});
+  assert.deepEqual(result.errors,{});assert.equal(result.candles.m15.length,1);
+  assert.ok(result.metadata.requestLog.some(entry=>/cache unreadable/.test(entry.cacheReadWarning??'')));
+  assert.ok(result.metadata.requestLog.some(entry=>/disk full/.test(entry.cacheWriteWarning??'')));
+});
+
+test('ticker shape errors are explicit and cannot be replaced with candles or cache data',async()=>{
+  let cacheCalls=0;
+  const source=client(async()=>response({USD_JPY:{bid:'159',ask:'160'}}),{cache:{read:async()=>{cacheCalls++;return {data:[]};},write:async()=>{cacheCalls++;}}});
+  await assert.rejects(source.fetchTicker(),/ticker is not an array/);assert.equal(cacheCalls,0);
+});

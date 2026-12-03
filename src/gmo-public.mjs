@@ -9,6 +9,18 @@ const NORMAL_DAYS = {m15: 15, h1: 45, h4: 100, d1: 400};
 const QUICK_DAYS = {m15: 2, h1: 3, h4: 4, d1: 7};
 const defaultSleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function unconfirmedDays(rows,now,graceMs){
+  const days=new Map();
+  for(const c of rows){
+    const start=Math.floor(c.timestamp/DAY)*DAY;
+    if(c.timestamp>now||start+DAY+graceMs<=now)continue;
+    const d=days.get(start);
+    if(!d)days.set(start,{...c,timestamp:start});
+    else {d.high=Math.max(d.high,c.high);d.low=Math.min(d.low,c.low);d.close=c.close;}
+  }
+  return [...days.values()];
+}
+
 function timestamp(value) {
   const result = value instanceof Date ? value.getTime() : Number(value);
   if (!Number.isFinite(result)) throw new Error('Invalid timestamp');
@@ -102,6 +114,7 @@ export function createGmoClient({
   confirmationGraceMs = 120_000,
   sleepImpl = defaultSleep,
   clock = Date.now,
+  cache = null,
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('A fetch implementation is required');
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 3) throw new Error('maxAttempts must be between 1 and 3');
@@ -126,9 +139,13 @@ export function createGmoClient({
     return result;
   }
 
-  async function requestJson(url, kind) {
+  async function requestJson(url, kind, cacheable=false) {
     const log = {url, kind, startedUTC: new Date(clock()).toISOString(), attempts: 0, httpStatus: null};
     requestLog.push(log);
+    if(cacheable&&cache){
+      let saved=null;try{saved=await cache.read(url);}catch(error){log.cacheReadWarning=errorText(error);}
+      if(saved){log.ok=true;log.cacheHit=true;log.originalFetchedUTC=saved.fetchedUTC;log.cacheReadUTC=new Date(clock()).toISOString();log.rowCount=saved.data.length;return saved.data;}
+    }
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       log.attempts = attempt;
       let retryDelay = 500 * 2 ** (attempt - 1);
@@ -177,6 +194,7 @@ export function createGmoClient({
         log.fetchedUTC = new Date(clock()).toISOString();
         log.ok = true;
         delete log.error;
+        if(cacheable&&cache){try{await cache.write(url,result,log.fetchedUTC);}catch(error){log.cacheWriteWarning=errorText(error);}}
         return result;
       } catch (error) {
         log.error = errorText(error);
@@ -208,6 +226,7 @@ export function createGmoClient({
     const status = await marketStatus();
     const logStart = requestLog.length;
     const candles = {m15: [], h1: [], h4: [], d1: []};
+    const forming = {m15: [], h1: [], h4: [], d1: []};
     const errors = {};
     const rawCounts = {};
     const partitions = {};
@@ -217,7 +236,7 @@ export function createGmoClient({
     async function fetchYears(years) {
       const all = [];
       for (const year of years) {
-        if (!yearCache.has(year)) yearCache.set(year, requestJson(urlFor('4hour', year), `${symbol}/4hour/${year}`)
+        if (!yearCache.has(year)) yearCache.set(year, requestJson(urlFor('4hour', year), `${symbol}/4hour/${year}`,Date.UTC(Number(year)+1,0,1)+confirmationGraceMs<=current)
           .then(rows => parseCandles(rows, WINDOWS.h4)));
         all.push(...await yearCache.get(year));
       }
@@ -229,10 +248,14 @@ export function createGmoClient({
       partitions[frame] = dates;
       try {
         const rows = [];
-        for (const date of dates) rows.push(...parseCandles(await requestJson(urlFor(interval, date), `${symbol}/${interval}/${date}`), WINDOWS[frame]));
+        for (const date of dates){
+          const partitionEnd=Date.UTC(Number(date.slice(0,4)),Number(date.slice(4,6))-1,Number(date.slice(6,8)),21);
+          rows.push(...parseCandles(await requestJson(urlFor(interval, date), `${symbol}/${interval}/${date}`,partitionEnd+confirmationGraceMs<=current), WINDOWS[frame]));
+        }
         const relevant = mergeCandles(rows).filter(candle => candle.timestamp >= from[frame] && candle.timestamp <= current);
         rawCounts[frame] = relevant.length;
         candles[frame] = relevant.filter(candle => candle.timestamp + WINDOWS[frame] + confirmationGraceMs <= current);
+        forming[frame] = relevant.filter(candle => candle.timestamp + WINDOWS[frame] + confirmationGraceMs > current);
       } catch (error) { errors[frame] = errorText(error); }
     }
 
@@ -246,12 +269,16 @@ export function createGmoClient({
         candles[frame] = frame === 'h4'
           ? relevant.filter(candle => candle.timestamp + WINDOWS.h4 + confirmationGraceMs <= current)
           : utcDailyFromFourHour(relevant, {from: from.d1, now: current, graceMs: confirmationGraceMs});
+        forming[frame] = frame === 'h4'
+          ? relevant.filter(candle => candle.timestamp + WINDOWS.h4 + confirmationGraceMs > current)
+          : unconfirmedDays(relevant,current,confirmationGraceMs);
       } catch (error) { errors[frame] = errorText(error); }
     }
 
     const log = requestLog.slice(logStart);
     return {
       candles,
+      forming,
       errors,
       metadata: {
         source: SOURCE,
@@ -267,6 +294,8 @@ export function createGmoClient({
         closedOnly: true,
         confirmationGraceMs,
         requests: log.length,
+        networkRequests: log.filter(item=>!item.cacheHit).length,
+        cacheHits: log.filter(item=>item.cacheHit).length,
         requestAttempts: log.reduce((sum, item) => sum + item.attempts, 0),
         requestLog: log,
         rawCounts,
@@ -282,5 +311,12 @@ export function createGmoClient({
     };
   }
 
-  return {fetchPairCandles};
+  async function fetchTicker(){
+    const rows=await requestJson(`${BASE}/ticker`,'live-ticker');
+    if(!Array.isArray(rows))throw new Error('GMO ticker is not an array');
+    const fetchedUTC=new Date(clock()).toISOString();
+    return {fetchedUTC,quotes:Object.fromEntries(['ZAR_JPY','USD_JPY'].map(symbol=>[symbol,{...rows.find(row=>row.symbol===symbol),symbol,fetchedUTC}]))};
+  }
+
+  return {fetchPairCandles,fetchTicker};
 }
