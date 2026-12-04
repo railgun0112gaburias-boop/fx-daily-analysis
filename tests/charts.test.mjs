@@ -16,6 +16,7 @@ function candles(n=100){
   });
 }
 const metadata=svg=>JSON.parse(svg.match(/<metadata>(.*?)<\/metadata>/s)[1].replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
+const chartText=svg=>[...svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(m=>m[1].replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')).join('\n');
 function liveFixture(symbol='ZAR/JPY'){
   const rows=candles(),last=rows.at(-1),closeTime=last.timestamp+900000,generatedMs=closeTime+600000;
   const summary=summarize(rows,'m15',generatedMs),close=summary.close;
@@ -28,7 +29,7 @@ function liveFixture(symbol='ZAR/JPY'){
 test('confirmed chart preserves exact OHLC annotations, both clocks, account and full indicators',()=>{
   const f=liveFixture();delete f.ticker;f.forming=[];
   const svg=renderAnnotatedChart(f),m=metadata(svg);
-  assert.match(svg,/ローソク足/);assert.match(svg,/確定スイング高値/);assert.match(svg,/最新確定終値/);
+  assert.match(svg,/ローソク足/);assert.match(svg,/確定スイング高安値/);assert.match(svg,/最新確定終値/);
   assert.equal(m.symbol,'ZAR/JPY');assert.equal(m.account,'みんなのFX');assert.equal(m.priceType,'BID');
   assert.equal(m.generatedUTC,f.generatedUTC);assert.equal(m.latestCloseUTC,f.summary.latestCloseUTC);
   assert.equal(m.liveQuoteStatus,'unavailable');assert.equal(m.hasLiveQuote,false);
@@ -42,27 +43,26 @@ test('forming OHLC and fresh quote remain separate from confirmed C and indicato
   assert.equal(m.hasLiveQuote,true);assert.equal(m.quoteUTC,f.ticker.timestamp);assert.equal(m.bid,f.ticker.bid);assert.equal(m.ask,f.ticker.ask);
   assert.deepEqual(m.formingOpenUTC,[new Date(f.forming[0].timestamp).toISOString()]);
   assert.match(svg,/data-candle-state="forming"/);assert.match(svg,/stroke-dasharray="3,2"/);
-  assert.match(svg,/C [\d.]+　最新確定終値（配信値とは別）/);
-  assert.match(svg,new RegExp('C '+f.summary.close.toFixed(4).replace('.','\\.')));
+  assert.match(chartText(svg),new RegExp('C｜最新確定終値（配信値とは別）\\n'+f.summary.close.toFixed(4).replace('.','\\.')));
   assert.equal(JSON.stringify(f.summary),before);
   assert.match(svg,/確定足の指標/);
 });
 
 test('crossed resistance is never a short-entry candidate; next higher R is selected without new prices',()=>{
   const f=liveFixture(),svg=renderAnnotatedChart(f);
-  assert.match(svg,new RegExp('R1 '+f.summary.resistances[0].price.toFixed(4).replace('.','\\.')+'　旧抵抗・Bid上抜け中'));
-  assert.match(svg,new RegExp('R2 '+f.summary.resistances[1].price.toFixed(4).replace('.','\\.')+'　次のショート開始観察'));
+  assert.match(chartText(svg),new RegExp('R1 '+f.summary.resistances[0].price.toFixed(4).replace('.','\\.')+'\\n旧抵抗・Bid上抜け中'));
+  assert.match(chartText(svg),new RegExp('R2 '+f.summary.resistances[1].price.toFixed(4).replace('.','\\.')+'\\n次のショート開始観察'));
   f.ticker.bid=f.summary.resistances[2].price+.01;f.ticker.ask=f.ticker.bid+.005;
   const crossed=renderAnnotatedChart(f);
-  assert.doesNotMatch(crossed,/次のショート開始観察/);assert.match(crossed,/配信値より上の抵抗候補なし/);
+  assert.doesNotMatch(crossed,/次のショート開始観察/);assert.match(chartText(crossed),/上へ：ショート開始観察\n該当する候補なし/);
   assert.doesNotMatch(svg,/9\.124125/);
 });
 
 test('support breaks are marked and only the next valid lower support gets an observation role',()=>{
   const f=liveFixture('USD/JPY');f.ticker.bid=f.summary.supports[0].price-.01;f.ticker.ask=f.ticker.bid+.005;
   const svg=renderAnnotatedChart(f);
-  assert.match(svg,/S1 [\d.]+　旧支持・Bid下抜け中/);
-  assert.match(svg,/S2 [\d.]+　押し目\/下抜け観察/);
+  assert.match(chartText(svg),/S1 [\d.]+\n旧支持・Bid下抜け中/);
+  assert.match(chartText(svg),/S2 [\d.]+\n押し目\/下抜け観察/);
   assert.equal(metadata(svg).account,'GMOクリック証券');
 });
 
@@ -140,7 +140,7 @@ test('PNG keeps matching SVG/live metadata at double resolution and rejects a di
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'fx-live-chart-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
   const svgFile=path.join(dir,'chart.svg'),pngFile=path.join(dir,'chart.png');await fs.writeFile(svgFile,svg);
   const result=await renderChartPng(svgFile,pngFile,m);
-  assert.equal(result.width,2560);assert.equal(result.height,1640);assert.equal(result.quoteUTC,m.quoteUTC);
+  assert.equal(result.width,m.width*2);assert.equal(result.height,m.height*2);assert.equal(result.quoteUTC,m.quoteUTC);
   assert.equal(result.generatedUTC,m.generatedUTC);assert.match(result.sourceSvgSha256,/^[a-f0-9]{64}$/);
   await assert.rejects(renderChartPng(svgFile,pngFile,{...m,quoteUTC:'2026-11-01T00:00:00Z'}),/metadata mismatch/);
 });
