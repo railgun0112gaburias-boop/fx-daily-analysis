@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedUTC": "2026-12-17T02:50:20.350Z",
-  "requestedCutoffUTC": "2026-12-17T02:50:20.350Z",
+  "generatedUTC": "2026-12-17T22:57:39.675Z",
+  "requestedCutoffUTC": "2026-12-17T22:57:39.675Z",
   "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
   "priceType": "BID",
   "sourceURL": "https://api.coin.z.com/fxdocs/",
@@ -29,18 +29,18 @@
     "maxReportAgeSecondsWhenOpen": 1200
   },
   "snapshotNotStreaming": true,
-  "runId": "49962485224",
+  "runId": "50178110075",
   "runAttempt": "1",
-  "runStartedUTC": "2026-12-17T02:49:39Z",
-  "sourceCommit": "1f71094711b592c1fa9eafc3f0e11dcc6f39a21b",
+  "runStartedUTC": "2026-12-17T22:57:12Z",
+  "sourceCommit": "e6cbb651104e86c78f70a9f0af808f884d8e4995",
   "execution": {
     "mode": "github_actions",
-    "event": "schedule"
+    "event": "push"
   },
   "refreshRequest": {
     "schemaVersion": 1,
-    "requestId": "morning-20261217-20261216T230519054Z",
-    "requestedUTC": "2026-12-16T23:05:19.054Z",
+    "requestId": "morning-20261218-225638",
+    "requestedUTC": "2026-12-17T22:56:38Z",
     "reason": "morning report stale/missing"
   },
   "quickCheck": false,
@@ -60,780 +60,776 @@
         "symbol": "ZAR_JPY",
         "priceType": "BID",
         "accountQuotes": false,
-        "fetchedUTC": "2026-12-17T02:50:18.161Z",
-        "analysisAsOfUTC": "2026-12-17T02:50:16.261Z",
+        "fetchedUTC": "2026-12-17T22:57:35.606Z",
+        "analysisAsOfUTC": "2026-12-17T22:57:31.907Z",
         "marketStatus": "OPEN",
-        "marketStatusFetchedUTC": "2026-12-17T02:50:16.376Z",
+        "marketStatusFetchedUTC": "2026-12-17T22:57:32.168Z",
         "closedOnly": true,
         "confirmationGraceMs": 120000,
         "requests": 64,
-        "networkRequests": 3,
-        "cacheHits": 61,
-        "requestAttempts": 3,
+        "networkRequests": 7,
+        "cacheHits": 57,
+        "requestAttempts": 7,
         "requestLog": [
-          {
-            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261202",
-            "kind": "ZAR_JPY/15min/20261202",
-            "startedUTC": "2026-12-17T02:50:16.376Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T23:52:09.163Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.378Z",
-            "rowCount": 96
-          },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261203",
             "kind": "ZAR_JPY/15min/20261203",
-            "startedUTC": "2026-12-17T02:50:16.378Z",
+            "startedUTC": "2026-12-17T22:57:32.168Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:09.633Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.379Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.170Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261204",
             "kind": "ZAR_JPY/15min/20261204",
-            "startedUTC": "2026-12-17T02:50:16.380Z",
+            "startedUTC": "2026-12-17T22:57:32.170Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:37.927Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.380Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.171Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261205",
             "kind": "ZAR_JPY/15min/20261205",
-            "startedUTC": "2026-12-17T02:50:16.380Z",
+            "startedUTC": "2026-12-17T22:57:32.171Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:35.960Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.381Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.171Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261206",
             "kind": "ZAR_JPY/15min/20261206",
-            "startedUTC": "2026-12-17T02:50:16.381Z",
+            "startedUTC": "2026-12-17T22:57:32.172Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:04.222Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.381Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.172Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261207",
             "kind": "ZAR_JPY/15min/20261207",
-            "startedUTC": "2026-12-17T02:50:16.381Z",
+            "startedUTC": "2026-12-17T22:57:32.172Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:05.870Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.382Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.172Z",
             "rowCount": 92
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261208",
             "kind": "ZAR_JPY/15min/20261208",
-            "startedUTC": "2026-12-17T02:50:16.382Z",
+            "startedUTC": "2026-12-17T22:57:32.173Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:51.326Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.382Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.174Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261209",
             "kind": "ZAR_JPY/15min/20261209",
-            "startedUTC": "2026-12-17T02:50:16.382Z",
+            "startedUTC": "2026-12-17T22:57:32.174Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:05:55.941Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.383Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.174Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261210",
             "kind": "ZAR_JPY/15min/20261210",
-            "startedUTC": "2026-12-17T02:50:16.383Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T21:37:34.206Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.384Z",
-            "rowCount": 96
+            "startedUTC": "2026-12-17T22:57:32.174Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-10T21:00:02.209Z",
+            "rowCount": 96,
+            "fetchedUTC": "2026-12-17T22:57:32.610Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261211",
             "kind": "ZAR_JPY/15min/20261211",
-            "startedUTC": "2026-12-17T02:50:16.384Z",
+            "startedUTC": "2026-12-17T22:57:32.612Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:38.681Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.385Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.613Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261212",
             "kind": "ZAR_JPY/15min/20261212",
-            "startedUTC": "2026-12-17T02:50:16.385Z",
+            "startedUTC": "2026-12-17T22:57:32.613Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:36.378Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.385Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.614Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261213",
             "kind": "ZAR_JPY/15min/20261213",
-            "startedUTC": "2026-12-17T02:50:16.385Z",
+            "startedUTC": "2026-12-17T22:57:32.614Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:04.688Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.386Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.614Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261214",
             "kind": "ZAR_JPY/15min/20261214",
-            "startedUTC": "2026-12-17T02:50:16.386Z",
+            "startedUTC": "2026-12-17T22:57:32.614Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:06.298Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.386Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.615Z",
             "rowCount": 92
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261215",
             "kind": "ZAR_JPY/15min/20261215",
-            "startedUTC": "2026-12-17T02:50:16.386Z",
+            "startedUTC": "2026-12-17T22:57:32.616Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:51.792Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.387Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.617Z",
             "rowCount": 95
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261216",
             "kind": "ZAR_JPY/15min/20261216",
-            "startedUTC": "2026-12-17T02:50:16.387Z",
+            "startedUTC": "2026-12-17T22:57:32.617Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:05:56.405Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.387Z",
+            "cacheReadUTC": "2026-12-17T22:57:32.618Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261217",
             "kind": "ZAR_JPY/15min/20261217",
-            "startedUTC": "2026-12-17T02:50:16.387Z",
+            "startedUTC": "2026-12-17T22:57:32.618Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:01.776Z",
-            "rowCount": 24,
-            "fetchedUTC": "2026-12-17T02:50:16.817Z",
+            "responseUTC": "2026-12-17T21:00:01.830Z",
+            "rowCount": 96,
+            "fetchedUTC": "2026-12-17T22:57:33.049Z",
             "ok": true
           },
           {
-            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261102",
-            "kind": "ZAR_JPY/1hour/20261102",
-            "startedUTC": "2026-12-17T02:50:16.817Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T23:52:13.359Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.818Z",
-            "rowCount": 23
+            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20261218",
+            "kind": "ZAR_JPY/15min/20261218",
+            "startedUTC": "2026-12-17T22:57:33.050Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-17T22:57:12.226Z",
+            "rowCount": 8,
+            "fetchedUTC": "2026-12-17T22:57:33.489Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261103",
             "kind": "ZAR_JPY/1hour/20261103",
-            "startedUTC": "2026-12-17T02:50:16.818Z",
+            "startedUTC": "2026-12-17T22:57:33.490Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:13.831Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.818Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.491Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261104",
             "kind": "ZAR_JPY/1hour/20261104",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.491Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:14.298Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.491Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261105",
             "kind": "ZAR_JPY/1hour/20261105",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.491Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:14.761Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.492Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261106",
             "kind": "ZAR_JPY/1hour/20261106",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.492Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:15.220Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.492Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261107",
             "kind": "ZAR_JPY/1hour/20261107",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.492Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:15.680Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.492Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261108",
             "kind": "ZAR_JPY/1hour/20261108",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.492Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:16.149Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.492Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261109",
             "kind": "ZAR_JPY/1hour/20261109",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.492Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:16.609Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.492Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261110",
             "kind": "ZAR_JPY/1hour/20261110",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.492Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:17.080Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.819Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.493Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261111",
             "kind": "ZAR_JPY/1hour/20261111",
-            "startedUTC": "2026-12-17T02:50:16.819Z",
+            "startedUTC": "2026-12-17T22:57:33.493Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:17.548Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.493Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261112",
             "kind": "ZAR_JPY/1hour/20261112",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.493Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:18.017Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.493Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261113",
             "kind": "ZAR_JPY/1hour/20261113",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.493Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:18.482Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.493Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261114",
             "kind": "ZAR_JPY/1hour/20261114",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.493Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:18.946Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.493Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261115",
             "kind": "ZAR_JPY/1hour/20261115",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.493Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:19.415Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.494Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261116",
             "kind": "ZAR_JPY/1hour/20261116",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.494Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:19.884Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.494Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261117",
             "kind": "ZAR_JPY/1hour/20261117",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.494Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:20.347Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.494Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261118",
             "kind": "ZAR_JPY/1hour/20261118",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.494Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:20.817Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.494Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261119",
             "kind": "ZAR_JPY/1hour/20261119",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.494Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:21.288Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.820Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.494Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261120",
             "kind": "ZAR_JPY/1hour/20261120",
-            "startedUTC": "2026-12-17T02:50:16.820Z",
+            "startedUTC": "2026-12-17T22:57:33.494Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:21.749Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261121",
             "kind": "ZAR_JPY/1hour/20261121",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:22.209Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261122",
             "kind": "ZAR_JPY/1hour/20261122",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:22.672Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261123",
             "kind": "ZAR_JPY/1hour/20261123",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:23.141Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261124",
             "kind": "ZAR_JPY/1hour/20261124",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:23.608Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261125",
             "kind": "ZAR_JPY/1hour/20261125",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:24.079Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.821Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.495Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261126",
             "kind": "ZAR_JPY/1hour/20261126",
-            "startedUTC": "2026-12-17T02:50:16.821Z",
+            "startedUTC": "2026-12-17T22:57:33.495Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:24.547Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.496Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261127",
             "kind": "ZAR_JPY/1hour/20261127",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.496Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:25.011Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.496Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261128",
             "kind": "ZAR_JPY/1hour/20261128",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.496Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:25.482Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261129",
             "kind": "ZAR_JPY/1hour/20261129",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:25.955Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261130",
             "kind": "ZAR_JPY/1hour/20261130",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:26.420Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261201",
             "kind": "ZAR_JPY/1hour/20261201",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:26.885Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261202",
             "kind": "ZAR_JPY/1hour/20261202",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:27.345Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.822Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261203",
             "kind": "ZAR_JPY/1hour/20261203",
-            "startedUTC": "2026-12-17T02:50:16.822Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:27.810Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.497Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261204",
             "kind": "ZAR_JPY/1hour/20261204",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.497Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:40.198Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.498Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261205",
             "kind": "ZAR_JPY/1hour/20261205",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.498Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:37.217Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.498Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261206",
             "kind": "ZAR_JPY/1hour/20261206",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.498Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:05.622Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.498Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261207",
             "kind": "ZAR_JPY/1hour/20261207",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.498Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:07.147Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.498Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261208",
             "kind": "ZAR_JPY/1hour/20261208",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.498Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:52.760Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.498Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261209",
             "kind": "ZAR_JPY/1hour/20261209",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.498Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:05:57.364Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.499Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261210",
             "kind": "ZAR_JPY/1hour/20261210",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T21:37:35.263Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
-            "rowCount": 24
+            "startedUTC": "2026-12-17T22:57:33.499Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-10T21:00:02.212Z",
+            "rowCount": 24,
+            "fetchedUTC": "2026-12-17T22:57:33.928Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261211",
             "kind": "ZAR_JPY/1hour/20261211",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.929Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:40.661Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.929Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261212",
             "kind": "ZAR_JPY/1hour/20261212",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.929Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:37.634Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.929Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261213",
             "kind": "ZAR_JPY/1hour/20261213",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.929Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:06.091Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.823Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.929Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261214",
             "kind": "ZAR_JPY/1hour/20261214",
-            "startedUTC": "2026-12-17T02:50:16.823Z",
+            "startedUTC": "2026-12-17T22:57:33.929Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:07.571Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.824Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.930Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261215",
             "kind": "ZAR_JPY/1hour/20261215",
-            "startedUTC": "2026-12-17T02:50:16.824Z",
+            "startedUTC": "2026-12-17T22:57:33.930Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:53.249Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.824Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.930Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261216",
             "kind": "ZAR_JPY/1hour/20261216",
-            "startedUTC": "2026-12-17T02:50:16.824Z",
+            "startedUTC": "2026-12-17T22:57:33.930Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:05:57.829Z",
-            "cacheReadUTC": "2026-12-17T02:50:16.824Z",
+            "cacheReadUTC": "2026-12-17T22:57:33.930Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261217",
             "kind": "ZAR_JPY/1hour/20261217",
-            "startedUTC": "2026-12-17T02:50:16.824Z",
+            "startedUTC": "2026-12-17T22:57:33.930Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:01.780Z",
-            "rowCount": 6,
-            "fetchedUTC": "2026-12-17T02:50:17.433Z",
+            "responseUTC": "2026-12-17T21:00:01.846Z",
+            "rowCount": 24,
+            "fetchedUTC": "2026-12-17T22:57:34.369Z",
+            "ok": true
+          },
+          {
+            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20261218",
+            "kind": "ZAR_JPY/1hour/20261218",
+            "startedUTC": "2026-12-17T22:57:34.370Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-17T22:57:12.227Z",
+            "rowCount": 2,
+            "fetchedUTC": "2026-12-17T22:57:34.808Z",
             "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=4hour&date=2026",
             "kind": "ZAR_JPY/4hour/2026",
-            "startedUTC": "2026-12-17T02:50:17.434Z",
+            "startedUTC": "2026-12-17T22:57:34.809Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:02.991Z",
-            "rowCount": 1546,
-            "fetchedUTC": "2026-12-17T02:50:18.150Z",
+            "responseUTC": "2026-12-17T22:57:12.234Z",
+            "rowCount": 1551,
+            "fetchedUTC": "2026-12-17T22:57:35.593Z",
             "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=4hour&date=2025",
             "kind": "ZAR_JPY/4hour/2025",
-            "startedUTC": "2026-12-17T02:50:18.153Z",
+            "startedUTC": "2026-12-17T22:57:35.597Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:29.663Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.156Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.601Z",
             "rowCount": 1608
           }
         ],
@@ -841,7 +837,7 @@
           "m15": 1047,
           "h1": 786,
           "h4": 446,
-          "d1": 1776
+          "d1": 1781
         },
         "rawCountBasis": {
           "m15": "native 15min",
@@ -857,7 +853,6 @@
         },
         "requestedPartitions": {
           "m15": [
-            "20261202",
             "20261203",
             "20261204",
             "20261205",
@@ -872,10 +867,10 @@
             "20261214",
             "20261215",
             "20261216",
-            "20261217"
+            "20261217",
+            "20261218"
           ],
           "h1": [
-            "20261102",
             "20261103",
             "20261104",
             "20261105",
@@ -920,7 +915,8 @@
             "20261214",
             "20261215",
             "20261216",
-            "20261217"
+            "20261217",
+            "20261218"
           ],
           "h4": [
             "2026"
@@ -931,9 +927,9 @@
           ]
         },
         "lookbackStartUTC": {
-          "m15": "2026-12-02T02:50:16.261Z",
-          "h1": "2026-11-02T02:50:16.261Z",
-          "h4": "2026-09-08T02:50:16.261Z",
+          "m15": "2026-12-02T22:57:31.907Z",
+          "h1": "2026-11-02T22:57:31.907Z",
+          "h4": "2026-09-08T22:57:31.907Z",
           "d1": "2025-11-10T00:00:00.000Z"
         },
         "frameSources": {
@@ -948,285 +944,75 @@
       },
       "ticker": {
         "symbol": "ZAR_JPY",
-        "ask": 9.166,
-        "bid": 9.157,
-        "timestamp": "2026-12-17T02:50:20.244271Z",
+        "ask": 9.144,
+        "bid": 9.114,
+        "timestamp": "2026-12-17T22:57:39.568725Z",
         "status": "OPEN",
-        "fetchedUTC": "2026-12-17T02:50:20.350Z",
+        "fetchedUTC": "2026-12-17T22:57:39.675Z",
         "priceSource": "GMO Coin Forex Public API",
         "accountQuotes": false,
-        "ageSeconds": 0.106,
+        "ageSeconds": 0.107,
         "quality": "ok",
-        "spread": 0.009,
+        "spread": 0.03,
         "spreadBasis": "reference_provider_only"
       },
       "frames": {
         "m15": {
           "status": "ok",
           "count": 1046,
-          "latestCloseUTC": "2026-12-17T02:45:00.000Z",
-          "ageHours": 0.09,
-          "close": 9.163,
-          "trend": "混在・転換・レンジ",
-          "importantHighs": [
-            {
-              "timestamp": 1797462000000,
-              "price": 9.159
-            },
-            {
-              "timestamp": 1797466500000,
-              "price": 9.155
-            }
-          ],
-          "importantLows": [
-            {
-              "timestamp": 1797462000000,
-              "price": 9.126
-            },
-            {
-              "timestamp": 1797468300000,
-              "price": 9.141
-            }
-          ],
-          "supports": [
-            {
-              "timestamp": 1797399900000,
-              "price": 9.159
-            },
-            {
-              "timestamp": 1797374700000,
-              "price": 9.158
-            },
-            {
-              "timestamp": 1797288300000,
-              "price": 9.152
-            }
-          ],
-          "resistances": [
-            {
-              "timestamp": 1797401700000,
-              "price": 9.172
-            },
-            {
-              "timestamp": 1797415200000,
-              "price": 9.176
-            },
-            {
-              "timestamp": 1797406200000,
-              "price": 9.177
-            }
-          ],
-          "rsi14": 65.65021621623126,
-          "macd12269": {
-            "macd": 0.005723978867711921,
-            "signal": 0.0041842411223239,
-            "histogram": 0.0015397377453880206
-          },
-          "indicatorSettings": {
-            "rsi": {
-              "period": 14,
-              "smoothing": "Wilder",
-              "minimumCloses": 15
-            },
-            "macd": {
-              "fast": 12,
-              "slow": 26,
-              "signal": 9,
-              "emaSeed": "SMA",
-              "minimumCloses": 34
-            }
-          },
-          "structuralState": {
-            "confirmedDow": "混在・転換・レンジ",
-            "lastSwingHigh": {
-              "timestamp": 1797466500000,
-              "price": 9.155
-            },
-            "lastSwingLow": {
-              "timestamp": 1797468300000,
-              "price": 9.141
-            },
-            "swingConfirmation": {
-              "left": 2,
-              "right": 2,
-              "confirmedCandlesOnly": true
-            },
-            "confirmedHighBreak": {
-              "candleOpenUTC": "2026-12-17T02:30:00.000Z",
-              "close": 9.163,
-              "level": 9.155
-            },
-            "confirmedLowBreak": null,
-            "confirmedTrendInvalidated": false,
-            "breakoutDoesNotConfirmTrendReversal": true,
-            "confirmedClose": {
-              "price": 9.163,
-              "timestampUTC": "2026-12-17T02:45:00.000Z",
-              "isConfirmed": true,
-              "state": "above_last_swing_high",
-              "breakoutDirection": "up",
-              "aboveLastSwingHigh": true,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "確定足終値：直近確定高値を上抜け",
-              "levelBasisClose": 9.163,
-              "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [],
-              "remainingSupports": [
-                {
-                  "timestamp": 1797399900000,
-                  "price": 9.159
-                },
-                {
-                  "timestamp": 1797374700000,
-                  "price": 9.158
-                },
-                {
-                  "timestamp": 1797288300000,
-                  "price": 9.152
-                }
-              ],
-              "remainingResistances": [
-                {
-                  "timestamp": 1797401700000,
-                  "price": 9.172
-                },
-                {
-                  "timestamp": 1797415200000,
-                  "price": 9.176
-                },
-                {
-                  "timestamp": 1797406200000,
-                  "price": 9.177
-                }
-              ]
-            },
-            "latestBid": {
-              "price": 9.157,
-              "timestampUTC": "2026-12-17T02:50:20.244271Z",
-              "isConfirmed": false,
-              "state": "above_last_swing_high",
-              "breakoutDirection": "up",
-              "aboveLastSwingHigh": true,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高値を上抜け",
-              "levelBasisClose": 9.163,
-              "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [
-                {
-                  "timestamp": 1797399900000,
-                  "price": 9.159
-                },
-                {
-                  "timestamp": 1797374700000,
-                  "price": 9.158
-                }
-              ],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [
-                {
-                  "timestamp": 1797399900000,
-                  "price": 9.159
-                },
-                {
-                  "timestamp": 1797374700000,
-                  "price": 9.158
-                }
-              ],
-              "remainingSupports": [
-                {
-                  "timestamp": 1797288300000,
-                  "price": 9.152
-                }
-              ],
-              "remainingResistances": [
-                {
-                  "timestamp": 1797401700000,
-                  "price": 9.172
-                },
-                {
-                  "timestamp": 1797415200000,
-                  "price": 9.176
-                },
-                {
-                  "timestamp": 1797406200000,
-                  "price": 9.177
-                }
-              ]
-            }
-          },
-          "expectedCloseUTC": "2026-12-17T02:45:00.000Z",
-          "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
-          "priceType": "BID",
-          "rawCount": 1047,
-          "rawCountBasis": "native 15min",
-          "confirmedCount": 1046
-        },
-        "h1": {
-          "status": "ok",
-          "count": 785,
-          "latestCloseUTC": "2026-12-17T02:00:00.000Z",
-          "ageHours": 0.84,
-          "close": 9.16,
+          "latestCloseUTC": "2026-12-17T22:45:00.000Z",
+          "ageHours": 0.21,
+          "close": 9.112,
           "trend": "上昇",
           "importantHighs": [
             {
-              "timestamp": 1797397200000,
-              "price": 9.178
+              "timestamp": 1797522300000,
+              "price": 9.112
             },
             {
-              "timestamp": 1797422400000,
-              "price": 9.19
+              "timestamp": 1797539400000,
+              "price": 9.141
             }
           ],
           "importantLows": [
             {
-              "timestamp": 1797444000000,
-              "price": 9.12
+              "timestamp": 1797534000000,
+              "price": 9.125
             },
             {
-              "timestamp": 1797462000000,
-              "price": 9.126
+              "timestamp": 1797540300000,
+              "price": 9.128
             }
           ],
           "supports": [
             {
-              "timestamp": 1797397200000,
-              "price": 9.159
+              "timestamp": 1797511500000,
+              "price": 9.102
             },
             {
-              "timestamp": 1796137200000,
-              "price": 9.157
-            },
-            {
-              "timestamp": 1796367600000,
-              "price": 9.155
+              "timestamp": 1797516000000,
+              "price": 9.077
             }
           ],
           "resistances": [
             {
-              "timestamp": 1797375600000,
-              "price": 9.176
+              "timestamp": 1797443100000,
+              "price": 9.135
             },
             {
-              "timestamp": 1797397200000,
-              "price": 9.178
+              "timestamp": 1797457500000,
+              "price": 9.139
             },
             {
-              "timestamp": 1797278400000,
-              "price": 9.183
+              "timestamp": 1797539400000,
+              "price": 9.141
             }
           ],
-          "rsi14": 53.24968759428021,
+          "rsi14": 35.5738900253769,
           "macd12269": {
-            "macd": -0.005986896296530375,
-            "signal": -0.008974791145333765,
-            "histogram": 0.00298789484880339
+            "macd": -0.0007791947293558366,
+            "signal": 0.001981391524468371,
+            "histogram": -0.0027605862538242075
           },
           "indicatorSettings": {
             "rsi": {
@@ -1245,12 +1031,200 @@
           "structuralState": {
             "confirmedDow": "上昇",
             "lastSwingHigh": {
-              "timestamp": 1797422400000,
-              "price": 9.19
+              "timestamp": 1797539400000,
+              "price": 9.141
             },
             "lastSwingLow": {
-              "timestamp": 1797462000000,
-              "price": 9.126
+              "timestamp": 1797540300000,
+              "price": 9.128
+            },
+            "swingConfirmation": {
+              "left": 2,
+              "right": 2,
+              "confirmedCandlesOnly": true
+            },
+            "confirmedHighBreak": null,
+            "confirmedLowBreak": {
+              "candleOpenUTC": "2026-12-17T22:30:00.000Z",
+              "close": 9.112,
+              "level": 9.128
+            },
+            "confirmedTrendInvalidated": true,
+            "breakoutDoesNotConfirmTrendReversal": true,
+            "confirmedClose": {
+              "price": 9.112,
+              "timestampUTC": "2026-12-17T22:45:00.000Z",
+              "isConfirmed": true,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
+              "aboveLastSwingHigh": false,
+              "belowLastSwingLow": true,
+              "violatesConfirmedTrend": true,
+              "confirmedTrendInvalidated": true,
+              "label": "確定足終値：直近確定安値を下抜け／確定終値で従来トレンドの維持条件が崩れています",
+              "levelBasisClose": 9.112,
+              "brokenResistanceCandidates": [],
+              "brokenSupportCandidates": [],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [],
+              "remainingSupports": [
+                {
+                  "timestamp": 1797511500000,
+                  "price": 9.102
+                },
+                {
+                  "timestamp": 1797516000000,
+                  "price": 9.077
+                }
+              ],
+              "remainingResistances": [
+                {
+                  "timestamp": 1797443100000,
+                  "price": 9.135
+                },
+                {
+                  "timestamp": 1797457500000,
+                  "price": 9.139
+                },
+                {
+                  "timestamp": 1797539400000,
+                  "price": 9.141
+                }
+              ]
+            },
+            "latestBid": {
+              "price": 9.114,
+              "timestampUTC": "2026-12-17T22:57:39.568725Z",
+              "isConfirmed": false,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
+              "aboveLastSwingHigh": false,
+              "belowLastSwingLow": true,
+              "violatesConfirmedTrend": true,
+              "confirmedTrendInvalidated": true,
+              "label": "現在Bid（未確定）：直近確定安値を下抜け／確定終値で従来トレンドの維持条件が崩れています",
+              "levelBasisClose": 9.112,
+              "brokenResistanceCandidates": [],
+              "brokenSupportCandidates": [],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [],
+              "remainingSupports": [
+                {
+                  "timestamp": 1797511500000,
+                  "price": 9.102
+                },
+                {
+                  "timestamp": 1797516000000,
+                  "price": 9.077
+                }
+              ],
+              "remainingResistances": [
+                {
+                  "timestamp": 1797443100000,
+                  "price": 9.135
+                },
+                {
+                  "timestamp": 1797457500000,
+                  "price": 9.139
+                },
+                {
+                  "timestamp": 1797539400000,
+                  "price": 9.141
+                }
+              ]
+            }
+          },
+          "expectedCloseUTC": "2026-12-17T22:45:00.000Z",
+          "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
+          "priceType": "BID",
+          "rawCount": 1047,
+          "rawCountBasis": "native 15min",
+          "confirmedCount": 1046
+        },
+        "h1": {
+          "status": "ok",
+          "count": 785,
+          "latestCloseUTC": "2026-12-17T22:00:00.000Z",
+          "ageHours": 0.96,
+          "close": 9.125,
+          "trend": "混在・転換・レンジ",
+          "importantHighs": [
+            {
+              "timestamp": 1797472800000,
+              "price": 9.165
+            },
+            {
+              "timestamp": 1797487200000,
+              "price": 9.174
+            }
+          ],
+          "importantLows": [
+            {
+              "timestamp": 1797494400000,
+              "price": 9.138
+            },
+            {
+              "timestamp": 1797516000000,
+              "price": 9.077
+            }
+          ],
+          "supports": [
+            {
+              "timestamp": 1795453200000,
+              "price": 9.124
+            },
+            {
+              "timestamp": 1797444000000,
+              "price": 9.12
+            },
+            {
+              "timestamp": 1796043600000,
+              "price": 9.113
+            }
+          ],
+          "resistances": [
+            {
+              "timestamp": 1797472800000,
+              "price": 9.165
+            },
+            {
+              "timestamp": 1797487200000,
+              "price": 9.174
+            },
+            {
+              "timestamp": 1797375600000,
+              "price": 9.176
+            }
+          ],
+          "rsi14": 45.45426433108908,
+          "macd12269": {
+            "macd": -0.007422349492848923,
+            "signal": -0.008560222706654352,
+            "histogram": 0.0011378732138054293
+          },
+          "indicatorSettings": {
+            "rsi": {
+              "period": 14,
+              "smoothing": "Wilder",
+              "minimumCloses": 15
+            },
+            "macd": {
+              "fast": 12,
+              "slow": 26,
+              "signal": 9,
+              "emaSeed": "SMA",
+              "minimumCloses": 34
+            }
+          },
+          "structuralState": {
+            "confirmedDow": "混在・転換・レンジ",
+            "lastSwingHigh": {
+              "timestamp": 1797487200000,
+              "price": 9.174
+            },
+            "lastSwingLow": {
+              "timestamp": 1797516000000,
+              "price": 9.077
             },
             "swingConfirmation": {
               "left": 2,
@@ -1262,8 +1236,8 @@
             "confirmedTrendInvalidated": false,
             "breakoutDoesNotConfirmTrendReversal": true,
             "confirmedClose": {
-              "price": 9.16,
-              "timestampUTC": "2026-12-17T02:00:00.000Z",
+              "price": 9.125,
+              "timestampUTC": "2026-12-17T22:00:00.000Z",
               "isConfirmed": true,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -1272,43 +1246,43 @@
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
               "label": "確定足終値：直近確定高安値の範囲内",
-              "levelBasisClose": 9.16,
+              "levelBasisClose": 9.125,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1797397200000,
-                  "price": 9.159
+                  "timestamp": 1795453200000,
+                  "price": 9.124
                 },
                 {
-                  "timestamp": 1796137200000,
-                  "price": 9.157
+                  "timestamp": 1797444000000,
+                  "price": 9.12
                 },
                 {
-                  "timestamp": 1796367600000,
-                  "price": 9.155
+                  "timestamp": 1796043600000,
+                  "price": 9.113
                 }
               ],
               "remainingResistances": [
                 {
+                  "timestamp": 1797472800000,
+                  "price": 9.165
+                },
+                {
+                  "timestamp": 1797487200000,
+                  "price": 9.174
+                },
+                {
                   "timestamp": 1797375600000,
                   "price": 9.176
-                },
-                {
-                  "timestamp": 1797397200000,
-                  "price": 9.178
-                },
-                {
-                  "timestamp": 1797278400000,
-                  "price": 9.183
                 }
               ]
             },
             "latestBid": {
-              "price": 9.157,
-              "timestampUTC": "2026-12-17T02:50:20.244271Z",
+              "price": 9.114,
+              "timestampUTC": "2026-12-17T22:57:39.568725Z",
               "isConfirmed": false,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -1317,44 +1291,52 @@
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
               "label": "現在Bid（未確定）：直近確定高安値の範囲内",
-              "levelBasisClose": 9.16,
+              "levelBasisClose": 9.125,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [
                 {
-                  "timestamp": 1797397200000,
-                  "price": 9.159
+                  "timestamp": 1795453200000,
+                  "price": 9.124
+                },
+                {
+                  "timestamp": 1797444000000,
+                  "price": 9.12
                 }
               ],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [
                 {
-                  "timestamp": 1797397200000,
-                  "price": 9.159
+                  "timestamp": 1795453200000,
+                  "price": 9.124
+                },
+                {
+                  "timestamp": 1797444000000,
+                  "price": 9.12
                 }
               ],
               "remainingSupports": [
                 {
-                  "timestamp": 1796367600000,
-                  "price": 9.155
+                  "timestamp": 1796043600000,
+                  "price": 9.113
                 }
               ],
               "remainingResistances": [
                 {
+                  "timestamp": 1797472800000,
+                  "price": 9.165
+                },
+                {
+                  "timestamp": 1797487200000,
+                  "price": 9.174
+                },
+                {
                   "timestamp": 1797375600000,
                   "price": 9.176
-                },
-                {
-                  "timestamp": 1797397200000,
-                  "price": 9.178
-                },
-                {
-                  "timestamp": 1797278400000,
-                  "price": 9.183
                 }
               ]
             }
           },
-          "expectedCloseUTC": "2026-12-17T02:00:00.000Z",
+          "expectedCloseUTC": "2026-12-17T22:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
           "rawCount": 786,
@@ -1364,63 +1346,63 @@
         "h4": {
           "status": "ok",
           "count": 445,
-          "latestCloseUTC": "2026-12-17T00:00:00.000Z",
-          "ageHours": 2.84,
-          "close": 9.149,
+          "latestCloseUTC": "2026-12-17T20:00:00.000Z",
+          "ageHours": 2.96,
+          "close": 9.137,
           "trend": "下落",
           "importantHighs": [
             {
-              "timestamp": 1797307200000,
-              "price": 9.218
-            },
-            {
               "timestamp": 1797422400000,
               "price": 9.19
+            },
+            {
+              "timestamp": 1797480000000,
+              "price": 9.174
             }
           ],
           "importantLows": [
             {
-              "timestamp": 1797278400000,
-              "price": 9.151
-            },
-            {
               "timestamp": 1797379200000,
               "price": 9.143
+            },
+            {
+              "timestamp": 1797436800000,
+              "price": 9.12
             }
           ],
           "supports": [
             {
-              "timestamp": 1795982400000,
-              "price": 9.148
-            },
-            {
-              "timestamp": 1797379200000,
-              "price": 9.143
-            },
-            {
               "timestamp": 1796947200000,
               "price": 9.131
+            },
+            {
+              "timestamp": 1797436800000,
+              "price": 9.12
+            },
+            {
+              "timestamp": 1796040000000,
+              "price": 9.113
             }
           ],
           "resistances": [
             {
-              "timestamp": 1797422400000,
-              "price": 9.19
+              "timestamp": 1797480000000,
+              "price": 9.174
             },
             {
-              "timestamp": 1796011200000,
-              "price": 9.201
+              "timestamp": 1797422400000,
+              "price": 9.19
             },
             {
               "timestamp": 1797307200000,
               "price": 9.218
             }
           ],
-          "rsi14": 40.86803938805659,
+          "rsi14": 42.2064498874549,
           "macd12269": {
-            "macd": -0.018457082768177813,
-            "signal": -0.01410814623110435,
-            "histogram": -0.004348936537073463
+            "macd": -0.019792526205984373,
+            "signal": -0.01724575443616991,
+            "histogram": -0.002546771769814462
           },
           "indicatorSettings": {
             "rsi": {
@@ -1439,12 +1421,12 @@
           "structuralState": {
             "confirmedDow": "下落",
             "lastSwingHigh": {
-              "timestamp": 1797422400000,
-              "price": 9.19
+              "timestamp": 1797480000000,
+              "price": 9.174
             },
             "lastSwingLow": {
-              "timestamp": 1797379200000,
-              "price": 9.143
+              "timestamp": 1797436800000,
+              "price": 9.12
             },
             "swingConfirmation": {
               "left": 2,
@@ -1453,15 +1435,15 @@
             },
             "confirmedHighBreak": null,
             "confirmedLowBreak": {
-              "candleOpenUTC": "2026-12-16T16:00:00.000Z",
-              "close": 9.138,
-              "level": 9.143
+              "candleOpenUTC": "2026-12-17T12:00:00.000Z",
+              "close": 9.106,
+              "level": 9.12
             },
             "confirmedTrendInvalidated": false,
             "breakoutDoesNotConfirmTrendReversal": true,
             "confirmedClose": {
-              "price": 9.149,
-              "timestampUTC": "2026-12-17T00:00:00.000Z",
+              "price": 9.137,
+              "timestampUTC": "2026-12-17T20:00:00.000Z",
               "isConfirmed": true,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -1470,33 +1452,33 @@
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
               "label": "確定足終値：直近確定高安値の範囲内",
-              "levelBasisClose": 9.149,
+              "levelBasisClose": 9.137,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1795982400000,
-                  "price": 9.148
-                },
-                {
-                  "timestamp": 1797379200000,
-                  "price": 9.143
-                },
-                {
                   "timestamp": 1796947200000,
                   "price": 9.131
+                },
+                {
+                  "timestamp": 1797436800000,
+                  "price": 9.12
+                },
+                {
+                  "timestamp": 1796040000000,
+                  "price": 9.113
                 }
               ],
               "remainingResistances": [
                 {
-                  "timestamp": 1797422400000,
-                  "price": 9.19
+                  "timestamp": 1797480000000,
+                  "price": 9.174
                 },
                 {
-                  "timestamp": 1796011200000,
-                  "price": 9.201
+                  "timestamp": 1797422400000,
+                  "price": 9.19
                 },
                 {
                   "timestamp": 1797307200000,
@@ -1505,43 +1487,53 @@
               ]
             },
             "latestBid": {
-              "price": 9.157,
-              "timestampUTC": "2026-12-17T02:50:20.244271Z",
+              "price": 9.114,
+              "timestampUTC": "2026-12-17T22:57:39.568725Z",
               "isConfirmed": false,
-              "state": "inside_last_swing_range",
-              "breakoutDirection": null,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
               "aboveLastSwingHigh": false,
-              "belowLastSwingLow": false,
+              "belowLastSwingLow": true,
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
-              "levelBasisClose": 9.149,
+              "label": "現在Bid（未確定）：直近確定安値を下抜け",
+              "levelBasisClose": 9.137,
               "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [],
-              "remainingSupports": [
-                {
-                  "timestamp": 1795982400000,
-                  "price": 9.148
-                },
-                {
-                  "timestamp": 1797379200000,
-                  "price": 9.143
-                },
+              "brokenSupportCandidates": [
                 {
                   "timestamp": 1796947200000,
                   "price": 9.131
+                },
+                {
+                  "timestamp": 1797436800000,
+                  "price": 9.12
+                }
+              ],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [
+                {
+                  "timestamp": 1796947200000,
+                  "price": 9.131
+                },
+                {
+                  "timestamp": 1797436800000,
+                  "price": 9.12
+                }
+              ],
+              "remainingSupports": [
+                {
+                  "timestamp": 1796040000000,
+                  "price": 9.113
                 }
               ],
               "remainingResistances": [
                 {
-                  "timestamp": 1797422400000,
-                  "price": 9.19
+                  "timestamp": 1797480000000,
+                  "price": 9.174
                 },
                 {
-                  "timestamp": 1796011200000,
-                  "price": 9.201
+                  "timestamp": 1797422400000,
+                  "price": 9.19
                 },
                 {
                   "timestamp": 1797307200000,
@@ -1550,7 +1542,7 @@
               ]
             }
           },
-          "expectedCloseUTC": "2026-12-17T00:00:00.000Z",
+          "expectedCloseUTC": "2026-12-17T20:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
           "rawCount": 446,
@@ -1561,7 +1553,7 @@
           "status": "ok",
           "count": 345,
           "latestCloseUTC": "2026-12-17T00:00:00.000Z",
-          "ageHours": 2.84,
+          "ageHours": 22.96,
           "close": 9.149,
           "trend": "下落",
           "importantHighs": [
@@ -1697,26 +1689,32 @@
               ]
             },
             "latestBid": {
-              "price": 9.157,
-              "timestampUTC": "2026-12-17T02:50:20.244271Z",
+              "price": 9.114,
+              "timestampUTC": "2026-12-17T22:57:39.568725Z",
               "isConfirmed": false,
-              "state": "inside_last_swing_range",
-              "breakoutDirection": null,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
               "aboveLastSwingHigh": false,
-              "belowLastSwingLow": false,
+              "belowLastSwingLow": true,
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
+              "label": "現在Bid（未確定）：直近確定安値を下抜け",
               "levelBasisClose": 9.149,
               "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [],
-              "remainingSupports": [
+              "brokenSupportCandidates": [
                 {
                   "timestamp": 1796947200000,
                   "price": 9.131
-                },
+                }
+              ],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [
+                {
+                  "timestamp": 1796947200000,
+                  "price": 9.131
+                }
+              ],
+              "remainingSupports": [
                 {
                   "timestamp": 1764547200000,
                   "price": 9.05
@@ -1745,7 +1743,7 @@
           "expectedCloseUTC": "2026-12-17T00:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
-          "rawCount": 1776,
+          "rawCount": 1781,
           "rawCountBasis": "native 4hour input",
           "confirmedCount": 345
         },
@@ -1753,7 +1751,7 @@
           "status": "ok",
           "count": 57,
           "latestCloseUTC": "2026-12-14T00:00:00.000Z",
-          "ageHours": 74.84,
+          "ageHours": 94.96,
           "close": 9.233,
           "trend": "下落",
           "importantHighs": [
@@ -1873,8 +1871,8 @@
               ]
             },
             "latestBid": {
-              "price": 9.157,
-              "timestampUTC": "2026-12-17T02:50:20.244271Z",
+              "price": 9.114,
+              "timestampUTC": "2026-12-17T22:57:39.568725Z",
               "isConfirmed": false,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -1919,66 +1917,66 @@
       "formingFrames": {
         "m15": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:18.161Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:35.606Z",
           "candles": [
             {
-              "timestamp": 1797475500000,
-              "open": 9.163,
-              "high": 9.163,
-              "low": 9.157,
-              "close": 9.157
+              "timestamp": 1797547500000,
+              "open": 9.112,
+              "high": 9.118,
+              "low": 9.104,
+              "close": 9.114
             }
           ]
         },
         "h1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:18.161Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:35.606Z",
           "candles": [
             {
-              "timestamp": 1797472800000,
-              "open": 9.16,
-              "high": 9.165,
-              "low": 9.157,
-              "close": 9.157
+              "timestamp": 1797544800000,
+              "open": 9.125,
+              "high": 9.126,
+              "low": 9.104,
+              "close": 9.114
             }
           ]
         },
         "h4": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:18.161Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:35.606Z",
           "candles": [
             {
-              "timestamp": 1797465600000,
-              "open": 9.149,
-              "high": 9.165,
-              "low": 9.141,
-              "close": 9.157
+              "timestamp": 1797537600000,
+              "open": 9.137,
+              "high": 9.141,
+              "low": 9.104,
+              "close": 9.114
             }
           ]
         },
         "d1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:18.161Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:35.606Z",
           "candles": [
             {
               "timestamp": 1797465600000,
               "open": 9.149,
-              "high": 9.165,
-              "low": 9.141,
-              "close": 9.157
+              "high": 9.174,
+              "low": 9.077,
+              "close": 9.114
             }
           ]
         },
         "w1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:18.161Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:35.606Z",
           "candles": [
             {
               "timestamp": 1797206400000,
               "open": 9.233,
               "high": 9.257,
-              "low": 9.12,
-              "close": 9.157
+              "low": 9.077,
+              "close": 9.114
             }
           ]
         }
@@ -2017,94 +2015,94 @@
         "m15": {
           "symbol": "ZAR/JPY",
           "timeframe": "m15",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T02:45:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T22:45:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "みんなのFX",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.244271Z",
-          "bid": 9.157,
-          "ask": 9.166,
+          "quoteUTC": "2026-12-17T22:57:39.568725Z",
+          "bid": 9.114,
+          "ask": 9.144,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T02:45:00.000Z"
+            "2026-12-17T22:45:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 80,
           "svg": "charts/zarjpy_m15.svg",
           "png": "charts/zarjpy_m15.png",
-          "sourceSvgSha256": "59e85f94ccb0b9e1248abc6727868a37695f95a4b1680afa8d6b89895660409f",
-          "pngSha256": "bded450b03f28145a20af7132057f8d0d28c29dc7418d708da76a72c48202b6c"
+          "sourceSvgSha256": "1eb659469879fc10c776eb4f51c8d0143367640a0530fc8a785a66d03c4c0062",
+          "pngSha256": "fa27afff014acb7e3b37f3b3e17ec94886b01f3e4fed4d059484b41ce3ed2fc3"
         },
         "h1": {
           "symbol": "ZAR/JPY",
           "timeframe": "h1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T02:00:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T22:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "みんなのFX",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.244271Z",
-          "bid": 9.157,
-          "ask": 9.166,
+          "quoteUTC": "2026-12-17T22:57:39.568725Z",
+          "bid": 9.114,
+          "ask": 9.144,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T02:00:00.000Z"
+            "2026-12-17T22:00:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 72,
           "svg": "charts/zarjpy_h1.svg",
           "png": "charts/zarjpy_h1.png",
-          "sourceSvgSha256": "7da00b2792d5337c71810d24cf8b41efb76dce2d1fc93b62ca24ebd304ae8d79",
-          "pngSha256": "5cba6a462f4a642530f04165d1acf2d25d28d8f165e5c854e7c363a19931822c"
+          "sourceSvgSha256": "d590e643afa4f70d8eff28e8beb6e19fcd9bacd66bc524aa37fb5f130ee48925",
+          "pngSha256": "655c8c6b2b1e9ff28c2e9cce55b61bb9744015f180ed2be801d61e313bf8c751"
         },
         "h4": {
           "symbol": "ZAR/JPY",
           "timeframe": "h4",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T00:00:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T20:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "みんなのFX",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.244271Z",
-          "bid": 9.157,
-          "ask": 9.166,
+          "quoteUTC": "2026-12-17T22:57:39.568725Z",
+          "bid": 9.114,
+          "ask": 9.144,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T00:00:00.000Z"
+            "2026-12-17T20:00:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 64,
           "svg": "charts/zarjpy_h4.svg",
           "png": "charts/zarjpy_h4.png",
-          "sourceSvgSha256": "0619ef872c3a74f382e5657c679050e9e67a3c375bc596324a28687966e85202",
-          "pngSha256": "96ec8cacd63f3c3132a130873278e927e0482c5dab4ce36ce0f4b8572369498b"
+          "sourceSvgSha256": "26ee739a0fea48215bbc016f89480c574731ae9b4dde465f90675f626accc4ee",
+          "pngSha256": "1b3f707c7a104c963e3552c5cc1521f53edc897c174533b949181783db521bd0"
         },
         "d1": {
           "symbol": "ZAR/JPY",
           "timeframe": "d1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
           "latestCloseUTC": "2026-12-17T00:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "みんなのFX",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.244271Z",
-          "bid": 9.157,
-          "ask": 9.166,
+          "quoteUTC": "2026-12-17T22:57:39.568725Z",
+          "bid": 9.114,
+          "ask": 9.144,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
@@ -2115,22 +2113,22 @@
           "visibleConfirmedCount": 80,
           "svg": "charts/zarjpy_d1.svg",
           "png": "charts/zarjpy_d1.png",
-          "sourceSvgSha256": "d3611d0bb9085f1131cfbf1205bab54dcd987c636738667415d54346395d2dc4",
-          "pngSha256": "f9b8b7c7c8f455253f2e2f68118d8ecf55e36fb41417cdc22f4aa5f49ca44f95"
+          "sourceSvgSha256": "96b7db4fab5a9ba9dcced06f320b564b8af9122cd5c4f51f75f74452766ec951",
+          "pngSha256": "3043ad1c192e8e813daf428ad3c5cf9a98ac966b0dd196d7c2c5bd0fb6956081"
         },
         "w1": {
           "symbol": "ZAR/JPY",
           "timeframe": "w1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
           "latestCloseUTC": "2026-12-14T00:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "みんなのFX",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.244271Z",
-          "bid": 9.157,
-          "ask": 9.166,
+          "quoteUTC": "2026-12-17T22:57:39.568725Z",
+          "bid": 9.114,
+          "ask": 9.144,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
@@ -2141,8 +2139,8 @@
           "visibleConfirmedCount": 57,
           "svg": "charts/zarjpy_w1.svg",
           "png": "charts/zarjpy_w1.png",
-          "sourceSvgSha256": "f46671cfb58c8281a1b0a5ba6d8f3a911f415d5b00b792857b2545c5adf886e3",
-          "pngSha256": "e2a1b128e084a88063f17615f9806c7a4d664b9724b7dfa7d820667a1e3d3ced"
+          "sourceSvgSha256": "4789dacb7f7552fdcd5187b64d29f925de9f75ee6d71b35dcacfe3f854d258d5",
+          "pngSha256": "660bdb2fda875c0612f059e3e64800fc1f961d96a397530cdd44864867adf8e9"
         }
       }
     },
@@ -2159,780 +2157,776 @@
         "symbol": "USD_JPY",
         "priceType": "BID",
         "accountQuotes": false,
-        "fetchedUTC": "2026-12-17T02:50:19.738Z",
-        "analysisAsOfUTC": "2026-12-17T02:50:18.162Z",
+        "fetchedUTC": "2026-12-17T22:57:39.246Z",
+        "analysisAsOfUTC": "2026-12-17T22:57:35.606Z",
         "marketStatus": "OPEN",
-        "marketStatusFetchedUTC": "2026-12-17T02:50:16.376Z",
+        "marketStatusFetchedUTC": "2026-12-17T22:57:32.168Z",
         "closedOnly": true,
         "confirmationGraceMs": 120000,
         "requests": 64,
-        "networkRequests": 3,
-        "cacheHits": 61,
-        "requestAttempts": 3,
+        "networkRequests": 7,
+        "cacheHits": 57,
+        "requestAttempts": 7,
         "requestLog": [
-          {
-            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261202",
-            "kind": "USD_JPY/15min/20261202",
-            "startedUTC": "2026-12-17T02:50:18.162Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T23:52:32.942Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.162Z",
-            "rowCount": 96
-          },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261203",
             "kind": "USD_JPY/15min/20261203",
-            "startedUTC": "2026-12-17T02:50:18.162Z",
+            "startedUTC": "2026-12-17T22:57:35.606Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:33.406Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.163Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.607Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261204",
             "kind": "USD_JPY/15min/20261204",
-            "startedUTC": "2026-12-17T02:50:18.163Z",
+            "startedUTC": "2026-12-17T22:57:35.607Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:42.488Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.164Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.607Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261205",
             "kind": "USD_JPY/15min/20261205",
-            "startedUTC": "2026-12-17T02:50:18.164Z",
+            "startedUTC": "2026-12-17T22:57:35.607Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:38.898Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.164Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.608Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261206",
             "kind": "USD_JPY/15min/20261206",
-            "startedUTC": "2026-12-17T02:50:18.164Z",
+            "startedUTC": "2026-12-17T22:57:35.608Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:08.116Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.164Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.608Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261207",
             "kind": "USD_JPY/15min/20261207",
-            "startedUTC": "2026-12-17T02:50:18.164Z",
+            "startedUTC": "2026-12-17T22:57:35.608Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:09.050Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.164Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.608Z",
             "rowCount": 92
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261208",
             "kind": "USD_JPY/15min/20261208",
-            "startedUTC": "2026-12-17T02:50:18.164Z",
+            "startedUTC": "2026-12-17T22:57:35.609Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:55.104Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.165Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.609Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261209",
             "kind": "USD_JPY/15min/20261209",
-            "startedUTC": "2026-12-17T02:50:18.165Z",
+            "startedUTC": "2026-12-17T22:57:35.609Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:05:59.632Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.165Z",
+            "cacheReadUTC": "2026-12-17T22:57:35.610Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261210",
             "kind": "USD_JPY/15min/20261210",
-            "startedUTC": "2026-12-17T02:50:18.166Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T21:37:36.851Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.166Z",
-            "rowCount": 96
+            "startedUTC": "2026-12-17T22:57:35.610Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-10T21:00:00.402Z",
+            "rowCount": 96,
+            "fetchedUTC": "2026-12-17T22:57:36.033Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261211",
             "kind": "USD_JPY/15min/20261211",
-            "startedUTC": "2026-12-17T02:50:18.166Z",
+            "startedUTC": "2026-12-17T22:57:36.034Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:43.256Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.166Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.034Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261212",
             "kind": "USD_JPY/15min/20261212",
-            "startedUTC": "2026-12-17T02:50:18.166Z",
+            "startedUTC": "2026-12-17T22:57:36.034Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:39.318Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.166Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.035Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261213",
             "kind": "USD_JPY/15min/20261213",
-            "startedUTC": "2026-12-17T02:50:18.166Z",
+            "startedUTC": "2026-12-17T22:57:36.035Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:08.578Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.166Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.035Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261214",
             "kind": "USD_JPY/15min/20261214",
-            "startedUTC": "2026-12-17T02:50:18.166Z",
+            "startedUTC": "2026-12-17T22:57:36.035Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:09.474Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.167Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.035Z",
             "rowCount": 92
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261215",
             "kind": "USD_JPY/15min/20261215",
-            "startedUTC": "2026-12-17T02:50:18.167Z",
+            "startedUTC": "2026-12-17T22:57:36.035Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:55.570Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.167Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.036Z",
             "rowCount": 95
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261216",
             "kind": "USD_JPY/15min/20261216",
-            "startedUTC": "2026-12-17T02:50:18.167Z",
+            "startedUTC": "2026-12-17T22:57:36.036Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:06:00.100Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.167Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.036Z",
             "rowCount": 96
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261217",
             "kind": "USD_JPY/15min/20261217",
-            "startedUTC": "2026-12-17T02:50:18.167Z",
+            "startedUTC": "2026-12-17T22:57:36.036Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:14.322Z",
-            "rowCount": 24,
-            "fetchedUTC": "2026-12-17T02:50:18.571Z",
+            "responseUTC": "2026-12-17T21:00:01.022Z",
+            "rowCount": 96,
+            "fetchedUTC": "2026-12-17T22:57:36.473Z",
             "ok": true
           },
           {
-            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261102",
-            "kind": "USD_JPY/1hour/20261102",
-            "startedUTC": "2026-12-17T02:50:18.571Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T23:52:37.129Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.572Z",
-            "rowCount": 23
+            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20261218",
+            "kind": "USD_JPY/15min/20261218",
+            "startedUTC": "2026-12-17T22:57:36.474Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-17T22:57:32.471Z",
+            "rowCount": 8,
+            "fetchedUTC": "2026-12-17T22:57:36.948Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261103",
             "kind": "USD_JPY/1hour/20261103",
-            "startedUTC": "2026-12-17T02:50:18.572Z",
+            "startedUTC": "2026-12-17T22:57:36.948Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:37.600Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.572Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.949Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261104",
             "kind": "USD_JPY/1hour/20261104",
-            "startedUTC": "2026-12-17T02:50:18.572Z",
+            "startedUTC": "2026-12-17T22:57:36.949Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:38.071Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.949Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261105",
             "kind": "USD_JPY/1hour/20261105",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.949Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:38.543Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.949Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261106",
             "kind": "USD_JPY/1hour/20261106",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.949Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:39.011Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.950Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261107",
             "kind": "USD_JPY/1hour/20261107",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.950Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:39.478Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.950Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261108",
             "kind": "USD_JPY/1hour/20261108",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.950Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:39.939Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.950Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261109",
             "kind": "USD_JPY/1hour/20261109",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.950Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:40.407Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.950Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261110",
             "kind": "USD_JPY/1hour/20261110",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.950Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:40.872Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.951Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261111",
             "kind": "USD_JPY/1hour/20261111",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.951Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:41.339Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.951Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261112",
             "kind": "USD_JPY/1hour/20261112",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.951Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:41.806Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.573Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.951Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261113",
             "kind": "USD_JPY/1hour/20261113",
-            "startedUTC": "2026-12-17T02:50:18.573Z",
+            "startedUTC": "2026-12-17T22:57:36.951Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:42.272Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.952Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261114",
             "kind": "USD_JPY/1hour/20261114",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.952Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:43.021Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.953Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261115",
             "kind": "USD_JPY/1hour/20261115",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.953Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:43.490Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.953Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261116",
             "kind": "USD_JPY/1hour/20261116",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.953Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:44.075Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.953Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261117",
             "kind": "USD_JPY/1hour/20261117",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.953Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:44.537Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.953Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261118",
             "kind": "USD_JPY/1hour/20261118",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.953Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:45.009Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.953Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261119",
             "kind": "USD_JPY/1hour/20261119",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.953Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:45.473Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.954Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261120",
             "kind": "USD_JPY/1hour/20261120",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.954Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:45.935Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.954Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261121",
             "kind": "USD_JPY/1hour/20261121",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.954Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:46.693Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.954Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261122",
             "kind": "USD_JPY/1hour/20261122",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.954Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:47.161Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.574Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.954Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261123",
             "kind": "USD_JPY/1hour/20261123",
-            "startedUTC": "2026-12-17T02:50:18.574Z",
+            "startedUTC": "2026-12-17T22:57:36.954Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:47.627Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.954Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261124",
             "kind": "USD_JPY/1hour/20261124",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.954Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:48.089Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.955Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261125",
             "kind": "USD_JPY/1hour/20261125",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.955Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:48.553Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.955Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261126",
             "kind": "USD_JPY/1hour/20261126",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.955Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:49.015Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.955Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261127",
             "kind": "USD_JPY/1hour/20261127",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.955Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:49.482Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.955Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261128",
             "kind": "USD_JPY/1hour/20261128",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.955Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:49.947Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.955Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261129",
             "kind": "USD_JPY/1hour/20261129",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.955Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:50.718Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.956Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261130",
             "kind": "USD_JPY/1hour/20261130",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.956Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:51.177Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.956Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261201",
             "kind": "USD_JPY/1hour/20261201",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.956Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:51.648Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.956Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261202",
             "kind": "USD_JPY/1hour/20261202",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.956Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:52.408Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.575Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.956Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261203",
             "kind": "USD_JPY/1hour/20261203",
-            "startedUTC": "2026-12-17T02:50:18.575Z",
+            "startedUTC": "2026-12-17T22:57:36.956Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:52.876Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.956Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261204",
             "kind": "USD_JPY/1hour/20261204",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.956Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:44.473Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.957Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261205",
             "kind": "USD_JPY/1hour/20261205",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.957Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:40.356Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.957Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261206",
             "kind": "USD_JPY/1hour/20261206",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.957Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:09.510Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.957Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261207",
             "kind": "USD_JPY/1hour/20261207",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.957Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:10.519Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.957Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261208",
             "kind": "USD_JPY/1hour/20261208",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.957Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:56.504Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.957Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261209",
             "kind": "USD_JPY/1hour/20261209",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:36.957Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:06:01.034Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:36.958Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261210",
             "kind": "USD_JPY/1hour/20261210",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
-            "attempts": 0,
-            "httpStatus": null,
-            "ok": true,
-            "cacheHit": true,
-            "originalFetchedUTC": "2026-12-10T21:37:38.126Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
-            "rowCount": 24
+            "startedUTC": "2026-12-17T22:57:36.958Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-10T21:00:01.745Z",
+            "rowCount": 24,
+            "fetchedUTC": "2026-12-17T22:57:37.387Z",
+            "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261211",
             "kind": "USD_JPY/1hour/20261211",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:37.388Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-11T21:27:44.933Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.388Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261212",
             "kind": "USD_JPY/1hour/20261212",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:37.388Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T08:41:40.771Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.388Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261213",
             "kind": "USD_JPY/1hour/20261213",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:37.388Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-13T23:05:09.982Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.388Z",
             "rowCount": 0
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261214",
             "kind": "USD_JPY/1hour/20261214",
-            "startedUTC": "2026-12-17T02:50:18.576Z",
+            "startedUTC": "2026-12-17T22:57:37.388Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-14T22:58:10.945Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.576Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.388Z",
             "rowCount": 23
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261215",
             "kind": "USD_JPY/1hour/20261215",
-            "startedUTC": "2026-12-17T02:50:18.577Z",
+            "startedUTC": "2026-12-17T22:57:37.388Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-15T22:57:56.971Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.577Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.389Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261216",
             "kind": "USD_JPY/1hour/20261216",
-            "startedUTC": "2026-12-17T02:50:18.577Z",
+            "startedUTC": "2026-12-17T22:57:37.389Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-16T23:06:01.503Z",
-            "cacheReadUTC": "2026-12-17T02:50:18.577Z",
+            "cacheReadUTC": "2026-12-17T22:57:37.389Z",
             "rowCount": 24
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261217",
             "kind": "USD_JPY/1hour/20261217",
-            "startedUTC": "2026-12-17T02:50:18.577Z",
+            "startedUTC": "2026-12-17T22:57:37.389Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:12.359Z",
-            "rowCount": 6,
-            "fetchedUTC": "2026-12-17T02:50:18.996Z",
+            "responseUTC": "2026-12-17T21:00:01.024Z",
+            "rowCount": 24,
+            "fetchedUTC": "2026-12-17T22:57:38.043Z",
+            "ok": true
+          },
+          {
+            "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20261218",
+            "kind": "USD_JPY/1hour/20261218",
+            "startedUTC": "2026-12-17T22:57:38.044Z",
+            "attempts": 1,
+            "httpStatus": 200,
+            "responseUTC": "2026-12-17T22:57:32.472Z",
+            "rowCount": 2,
+            "fetchedUTC": "2026-12-17T22:57:38.479Z",
             "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=4hour&date=2026",
             "kind": "USD_JPY/4hour/2026",
-            "startedUTC": "2026-12-17T02:50:18.996Z",
+            "startedUTC": "2026-12-17T22:57:38.480Z",
             "attempts": 1,
             "httpStatus": 200,
-            "responseUTC": "2026-12-17T02:50:14.330Z",
-            "rowCount": 1546,
-            "fetchedUTC": "2026-12-17T02:50:19.731Z",
+            "responseUTC": "2026-12-17T22:57:32.479Z",
+            "rowCount": 1551,
+            "fetchedUTC": "2026-12-17T22:57:39.237Z",
             "ok": true
           },
           {
             "url": "https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=4hour&date=2025",
             "kind": "USD_JPY/4hour/2025",
-            "startedUTC": "2026-12-17T02:50:19.732Z",
+            "startedUTC": "2026-12-17T22:57:39.239Z",
             "attempts": 0,
             "httpStatus": null,
             "ok": true,
             "cacheHit": true,
             "originalFetchedUTC": "2026-12-10T23:52:55.036Z",
-            "cacheReadUTC": "2026-12-17T02:50:19.737Z",
+            "cacheReadUTC": "2026-12-17T22:57:39.243Z",
             "rowCount": 1608
           }
         ],
@@ -2940,7 +2934,7 @@
           "m15": 1047,
           "h1": 786,
           "h4": 446,
-          "d1": 1776
+          "d1": 1781
         },
         "rawCountBasis": {
           "m15": "native 15min",
@@ -2956,7 +2950,6 @@
         },
         "requestedPartitions": {
           "m15": [
-            "20261202",
             "20261203",
             "20261204",
             "20261205",
@@ -2971,10 +2964,10 @@
             "20261214",
             "20261215",
             "20261216",
-            "20261217"
+            "20261217",
+            "20261218"
           ],
           "h1": [
-            "20261102",
             "20261103",
             "20261104",
             "20261105",
@@ -3019,7 +3012,8 @@
             "20261214",
             "20261215",
             "20261216",
-            "20261217"
+            "20261217",
+            "20261218"
           ],
           "h4": [
             "2026"
@@ -3030,9 +3024,9 @@
           ]
         },
         "lookbackStartUTC": {
-          "m15": "2026-12-02T02:50:18.162Z",
-          "h1": "2026-11-02T02:50:18.162Z",
-          "h4": "2026-09-08T02:50:18.162Z",
+          "m15": "2026-12-02T22:57:35.606Z",
+          "h1": "2026-11-02T22:57:35.606Z",
+          "h4": "2026-09-08T22:57:35.606Z",
           "d1": "2025-11-10T00:00:00.000Z"
         },
         "frameSources": {
@@ -3047,277 +3041,79 @@
       },
       "ticker": {
         "symbol": "USD_JPY",
-        "ask": 162.101,
-        "bid": 162.096,
-        "timestamp": "2026-12-17T02:50:20.242756Z",
+        "ask": 161.579,
+        "bid": 161.413,
+        "timestamp": "2026-12-17T22:57:39.569167Z",
         "status": "OPEN",
-        "fetchedUTC": "2026-12-17T02:50:20.350Z",
+        "fetchedUTC": "2026-12-17T22:57:39.675Z",
         "priceSource": "GMO Coin Forex Public API",
         "accountQuotes": false,
-        "ageSeconds": 0.108,
+        "ageSeconds": 0.106,
         "quality": "ok",
-        "spread": 0.005,
+        "spread": 0.166,
         "spreadBasis": "reference_provider_only"
       },
       "frames": {
         "m15": {
           "status": "ok",
           "count": 1046,
-          "latestCloseUTC": "2026-12-17T02:45:00.000Z",
-          "ageHours": 0.09,
-          "close": 162.133,
-          "trend": "混在・転換・レンジ",
-          "importantHighs": [
-            {
-              "timestamp": 1797457500000,
-              "price": 162.14
-            },
-            {
-              "timestamp": 1797462000000,
-              "price": 162.199
-            }
-          ],
-          "importantLows": [
-            {
-              "timestamp": 1797455700000,
-              "price": 162.106
-            },
-            {
-              "timestamp": 1797468300000,
-              "price": 162.005
-            }
-          ],
-          "supports": [
-            {
-              "timestamp": 1797455700000,
-              "price": 162.106
-            },
-            {
-              "timestamp": 1797416100000,
-              "price": 162.02
-            },
-            {
-              "timestamp": 1797468300000,
-              "price": 162.005
-            }
-          ],
-          "resistances": [
-            {
-              "timestamp": 1797345000000,
-              "price": 162.135
-            },
-            {
-              "timestamp": 1797418800000,
-              "price": 162.137
-            },
-            {
-              "timestamp": 1797457500000,
-              "price": 162.14
-            }
-          ],
-          "rsi14": 52.1264578840574,
-          "macd12269": {
-            "macd": -0.01139332286214767,
-            "signal": -0.01265710898807185,
-            "histogram": 0.0012637861259241802
-          },
-          "indicatorSettings": {
-            "rsi": {
-              "period": 14,
-              "smoothing": "Wilder",
-              "minimumCloses": 15
-            },
-            "macd": {
-              "fast": 12,
-              "slow": 26,
-              "signal": 9,
-              "emaSeed": "SMA",
-              "minimumCloses": 34
-            }
-          },
-          "structuralState": {
-            "confirmedDow": "混在・転換・レンジ",
-            "lastSwingHigh": {
-              "timestamp": 1797462000000,
-              "price": 162.199
-            },
-            "lastSwingLow": {
-              "timestamp": 1797468300000,
-              "price": 162.005
-            },
-            "swingConfirmation": {
-              "left": 2,
-              "right": 2,
-              "confirmedCandlesOnly": true
-            },
-            "confirmedHighBreak": null,
-            "confirmedLowBreak": null,
-            "confirmedTrendInvalidated": false,
-            "breakoutDoesNotConfirmTrendReversal": true,
-            "confirmedClose": {
-              "price": 162.133,
-              "timestampUTC": "2026-12-17T02:45:00.000Z",
-              "isConfirmed": true,
-              "state": "inside_last_swing_range",
-              "breakoutDirection": null,
-              "aboveLastSwingHigh": false,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "確定足終値：直近確定高安値の範囲内",
-              "levelBasisClose": 162.133,
-              "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [],
-              "remainingSupports": [
-                {
-                  "timestamp": 1797455700000,
-                  "price": 162.106
-                },
-                {
-                  "timestamp": 1797416100000,
-                  "price": 162.02
-                },
-                {
-                  "timestamp": 1797468300000,
-                  "price": 162.005
-                }
-              ],
-              "remainingResistances": [
-                {
-                  "timestamp": 1797345000000,
-                  "price": 162.135
-                },
-                {
-                  "timestamp": 1797418800000,
-                  "price": 162.137
-                },
-                {
-                  "timestamp": 1797457500000,
-                  "price": 162.14
-                }
-              ]
-            },
-            "latestBid": {
-              "price": 162.096,
-              "timestampUTC": "2026-12-17T02:50:20.242756Z",
-              "isConfirmed": false,
-              "state": "inside_last_swing_range",
-              "breakoutDirection": null,
-              "aboveLastSwingHigh": false,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
-              "levelBasisClose": 162.133,
-              "brokenResistanceCandidates": [],
-              "brokenSupportCandidates": [
-                {
-                  "timestamp": 1797455700000,
-                  "price": 162.106
-                }
-              ],
-              "supportRetestCandidates": [],
-              "resistanceRetestCandidates": [
-                {
-                  "timestamp": 1797455700000,
-                  "price": 162.106
-                }
-              ],
-              "remainingSupports": [
-                {
-                  "timestamp": 1797416100000,
-                  "price": 162.02
-                },
-                {
-                  "timestamp": 1797468300000,
-                  "price": 162.005
-                }
-              ],
-              "remainingResistances": [
-                {
-                  "timestamp": 1797345000000,
-                  "price": 162.135
-                },
-                {
-                  "timestamp": 1797418800000,
-                  "price": 162.137
-                },
-                {
-                  "timestamp": 1797457500000,
-                  "price": 162.14
-                }
-              ]
-            }
-          },
-          "expectedCloseUTC": "2026-12-17T02:45:00.000Z",
-          "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
-          "priceType": "BID",
-          "rawCount": 1047,
-          "rawCountBasis": "native 15min",
-          "confirmedCount": 1046
-        },
-        "h1": {
-          "status": "ok",
-          "count": 785,
-          "latestCloseUTC": "2026-12-17T02:00:00.000Z",
-          "ageHours": 0.84,
-          "close": 162.112,
+          "latestCloseUTC": "2026-12-17T22:45:00.000Z",
+          "ageHours": 0.21,
+          "close": 161.427,
           "trend": "下落",
           "importantHighs": [
             {
-              "timestamp": 1797440400000,
-              "price": 162.263
+              "timestamp": 1797537600000,
+              "price": 161.52
             },
             {
-              "timestamp": 1797462000000,
-              "price": 162.199
+              "timestamp": 1797544800000,
+              "price": 161.489
             }
           ],
           "importantLows": [
             {
-              "timestamp": 1797418800000,
-              "price": 161.926
+              "timestamp": 1797535800000,
+              "price": 161.399
             },
             {
-              "timestamp": 1797429600000,
-              "price": 161.823
+              "timestamp": 1797540300000,
+              "price": 161.386
             }
           ],
           "supports": [
             {
-              "timestamp": 1797418800000,
-              "price": 161.926
+              "timestamp": 1797535800000,
+              "price": 161.399
             },
             {
-              "timestamp": 1797429600000,
-              "price": 161.823
+              "timestamp": 1797540300000,
+              "price": 161.386
             },
             {
-              "timestamp": 1797321600000,
-              "price": 161.765
+              "timestamp": 1797017400000,
+              "price": 161.359
             }
           ],
           "resistances": [
             {
-              "timestamp": 1797343200000,
-              "price": 162.135
+              "timestamp": 1797544800000,
+              "price": 161.489
             },
             {
-              "timestamp": 1797462000000,
-              "price": 162.199
+              "timestamp": 1797537600000,
+              "price": 161.52
             },
             {
-              "timestamp": 1797408000000,
-              "price": 162.202
+              "timestamp": 1797533100000,
+              "price": 161.575
             }
           ],
-          "rsi14": 53.69590759584154,
+          "rsi14": 41.46022486405796,
           "macd12269": {
-            "macd": 0.06113483339532877,
-            "signal": 0.07250070020284977,
-            "histogram": -0.011365866807520997
+            "macd": -0.033578537806306485,
+            "signal": -0.038095898943910536,
+            "histogram": 0.004517361137604051
           },
           "indicatorSettings": {
             "rsi": {
@@ -3336,12 +3132,12 @@
           "structuralState": {
             "confirmedDow": "下落",
             "lastSwingHigh": {
-              "timestamp": 1797462000000,
-              "price": 162.199
+              "timestamp": 1797544800000,
+              "price": 161.489
             },
             "lastSwingLow": {
-              "timestamp": 1797429600000,
-              "price": 161.823
+              "timestamp": 1797540300000,
+              "price": 161.386
             },
             "swingConfirmation": {
               "left": 2,
@@ -3353,8 +3149,8 @@
             "confirmedTrendInvalidated": false,
             "breakoutDoesNotConfirmTrendReversal": true,
             "confirmedClose": {
-              "price": 162.112,
-              "timestampUTC": "2026-12-17T02:00:00.000Z",
+              "price": 161.427,
+              "timestampUTC": "2026-12-17T22:45:00.000Z",
               "isConfirmed": true,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -3363,43 +3159,43 @@
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
               "label": "確定足終値：直近確定高安値の範囲内",
-              "levelBasisClose": 162.112,
+              "levelBasisClose": 161.427,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1797418800000,
-                  "price": 161.926
+                  "timestamp": 1797535800000,
+                  "price": 161.399
                 },
                 {
-                  "timestamp": 1797429600000,
-                  "price": 161.823
+                  "timestamp": 1797540300000,
+                  "price": 161.386
                 },
                 {
-                  "timestamp": 1797321600000,
-                  "price": 161.765
+                  "timestamp": 1797017400000,
+                  "price": 161.359
                 }
               ],
               "remainingResistances": [
                 {
-                  "timestamp": 1797343200000,
-                  "price": 162.135
+                  "timestamp": 1797544800000,
+                  "price": 161.489
                 },
                 {
-                  "timestamp": 1797462000000,
-                  "price": 162.199
+                  "timestamp": 1797537600000,
+                  "price": 161.52
                 },
                 {
-                  "timestamp": 1797408000000,
-                  "price": 162.202
+                  "timestamp": 1797533100000,
+                  "price": 161.575
                 }
               ]
             },
             "latestBid": {
-              "price": 162.096,
-              "timestampUTC": "2026-12-17T02:50:20.242756Z",
+              "price": 161.413,
+              "timestampUTC": "2026-12-17T22:57:39.569167Z",
               "isConfirmed": false,
               "state": "inside_last_swing_range",
               "breakoutDirection": null,
@@ -3408,42 +3204,234 @@
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
               "label": "現在Bid（未確定）：直近確定高安値の範囲内",
-              "levelBasisClose": 162.112,
+              "levelBasisClose": 161.427,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1797418800000,
-                  "price": 161.926
+                  "timestamp": 1797535800000,
+                  "price": 161.399
                 },
                 {
-                  "timestamp": 1797429600000,
-                  "price": 161.823
+                  "timestamp": 1797540300000,
+                  "price": 161.386
                 },
                 {
-                  "timestamp": 1797321600000,
-                  "price": 161.765
+                  "timestamp": 1797017400000,
+                  "price": 161.359
                 }
               ],
               "remainingResistances": [
                 {
-                  "timestamp": 1797343200000,
-                  "price": 162.135
+                  "timestamp": 1797544800000,
+                  "price": 161.489
                 },
                 {
-                  "timestamp": 1797462000000,
-                  "price": 162.199
+                  "timestamp": 1797537600000,
+                  "price": 161.52
                 },
                 {
-                  "timestamp": 1797408000000,
-                  "price": 162.202
+                  "timestamp": 1797533100000,
+                  "price": 161.575
                 }
               ]
             }
           },
-          "expectedCloseUTC": "2026-12-17T02:00:00.000Z",
+          "expectedCloseUTC": "2026-12-17T22:45:00.000Z",
+          "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
+          "priceType": "BID",
+          "rawCount": 1047,
+          "rawCountBasis": "native 15min",
+          "confirmedCount": 1046
+        },
+        "h1": {
+          "status": "ok",
+          "count": 785,
+          "latestCloseUTC": "2026-12-17T22:00:00.000Z",
+          "ageHours": 0.96,
+          "close": 161.444,
+          "trend": "下落",
+          "importantHighs": [
+            {
+              "timestamp": 1797490800000,
+              "price": 162.187
+            },
+            {
+              "timestamp": 1797523200000,
+              "price": 161.664
+            }
+          ],
+          "importantLows": [
+            {
+              "timestamp": 1797465600000,
+              "price": 162.005
+            },
+            {
+              "timestamp": 1797508800000,
+              "price": 161.041
+            }
+          ],
+          "supports": [
+            {
+              "timestamp": 1797213600000,
+              "price": 161.33
+            },
+            {
+              "timestamp": 1796940000000,
+              "price": 161.289
+            },
+            {
+              "timestamp": 1797199200000,
+              "price": 161.259
+            }
+          ],
+          "resistances": [
+            {
+              "timestamp": 1797210000000,
+              "price": 161.5
+            },
+            {
+              "timestamp": 1797523200000,
+              "price": 161.664
+            },
+            {
+              "timestamp": 1796961600000,
+              "price": 161.706
+            }
+          ],
+          "rsi14": 36.93696056473045,
+          "macd12269": {
+            "macd": -0.15819896186829396,
+            "signal": -0.13076548207688904,
+            "histogram": -0.027433479791404924
+          },
+          "indicatorSettings": {
+            "rsi": {
+              "period": 14,
+              "smoothing": "Wilder",
+              "minimumCloses": 15
+            },
+            "macd": {
+              "fast": 12,
+              "slow": 26,
+              "signal": 9,
+              "emaSeed": "SMA",
+              "minimumCloses": 34
+            }
+          },
+          "structuralState": {
+            "confirmedDow": "下落",
+            "lastSwingHigh": {
+              "timestamp": 1797523200000,
+              "price": 161.664
+            },
+            "lastSwingLow": {
+              "timestamp": 1797508800000,
+              "price": 161.041
+            },
+            "swingConfirmation": {
+              "left": 2,
+              "right": 2,
+              "confirmedCandlesOnly": true
+            },
+            "confirmedHighBreak": null,
+            "confirmedLowBreak": null,
+            "confirmedTrendInvalidated": false,
+            "breakoutDoesNotConfirmTrendReversal": true,
+            "confirmedClose": {
+              "price": 161.444,
+              "timestampUTC": "2026-12-17T22:00:00.000Z",
+              "isConfirmed": true,
+              "state": "inside_last_swing_range",
+              "breakoutDirection": null,
+              "aboveLastSwingHigh": false,
+              "belowLastSwingLow": false,
+              "violatesConfirmedTrend": false,
+              "confirmedTrendInvalidated": false,
+              "label": "確定足終値：直近確定高安値の範囲内",
+              "levelBasisClose": 161.444,
+              "brokenResistanceCandidates": [],
+              "brokenSupportCandidates": [],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [],
+              "remainingSupports": [
+                {
+                  "timestamp": 1797213600000,
+                  "price": 161.33
+                },
+                {
+                  "timestamp": 1796940000000,
+                  "price": 161.289
+                },
+                {
+                  "timestamp": 1797199200000,
+                  "price": 161.259
+                }
+              ],
+              "remainingResistances": [
+                {
+                  "timestamp": 1797210000000,
+                  "price": 161.5
+                },
+                {
+                  "timestamp": 1797523200000,
+                  "price": 161.664
+                },
+                {
+                  "timestamp": 1796961600000,
+                  "price": 161.706
+                }
+              ]
+            },
+            "latestBid": {
+              "price": 161.413,
+              "timestampUTC": "2026-12-17T22:57:39.569167Z",
+              "isConfirmed": false,
+              "state": "inside_last_swing_range",
+              "breakoutDirection": null,
+              "aboveLastSwingHigh": false,
+              "belowLastSwingLow": false,
+              "violatesConfirmedTrend": false,
+              "confirmedTrendInvalidated": false,
+              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
+              "levelBasisClose": 161.444,
+              "brokenResistanceCandidates": [],
+              "brokenSupportCandidates": [],
+              "supportRetestCandidates": [],
+              "resistanceRetestCandidates": [],
+              "remainingSupports": [
+                {
+                  "timestamp": 1797213600000,
+                  "price": 161.33
+                },
+                {
+                  "timestamp": 1796940000000,
+                  "price": 161.289
+                },
+                {
+                  "timestamp": 1797199200000,
+                  "price": 161.259
+                }
+              ],
+              "remainingResistances": [
+                {
+                  "timestamp": 1797210000000,
+                  "price": 161.5
+                },
+                {
+                  "timestamp": 1797523200000,
+                  "price": 161.664
+                },
+                {
+                  "timestamp": 1796961600000,
+                  "price": 161.706
+                }
+              ]
+            }
+          },
+          "expectedCloseUTC": "2026-12-17T22:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
           "rawCount": 786,
@@ -3453,18 +3441,18 @@
         "h4": {
           "status": "ok",
           "count": 445,
-          "latestCloseUTC": "2026-12-17T00:00:00.000Z",
-          "ageHours": 2.84,
-          "close": 162.137,
+          "latestCloseUTC": "2026-12-17T20:00:00.000Z",
+          "ageHours": 2.96,
+          "close": 161.455,
           "trend": "上昇",
           "importantHighs": [
             {
-              "timestamp": 1797235200000,
-              "price": 161.98
-            },
-            {
               "timestamp": 1797336000000,
               "price": 162.135
+            },
+            {
+              "timestamp": 1797436800000,
+              "price": 162.263
             }
           ],
           "importantLows": [
@@ -3479,24 +3467,37 @@
           ],
           "supports": [
             {
-              "timestamp": 1797422400000,
-              "price": 161.823
-            },
-            {
-              "timestamp": 1797278400000,
-              "price": 161.669
-            },
-            {
               "timestamp": 1796976000000,
               "price": 160.96
+            },
+            {
+              "timestamp": 1796860800000,
+              "price": 160.738
+            },
+            {
+              "timestamp": 1796184000000,
+              "price": 160.419
             }
           ],
-          "resistances": [],
-          "rsi14": 63.25663593105522,
+          "resistances": [
+            {
+              "timestamp": 1796198400000,
+              "price": 161.476
+            },
+            {
+              "timestamp": 1796832000000,
+              "price": 161.681
+            },
+            {
+              "timestamp": 1796932800000,
+              "price": 161.741
+            }
+          ],
+          "rsi14": 40.77691476551091,
           "macd12269": {
-            "macd": 0.22622512578854526,
-            "signal": 0.22008232084692075,
-            "histogram": 0.006142804941624502
+            "macd": 0.0958967399634787,
+            "signal": 0.18042308774147264,
+            "histogram": -0.08452634777799395
           },
           "indicatorSettings": {
             "rsi": {
@@ -3515,8 +3516,8 @@
           "structuralState": {
             "confirmedDow": "上昇",
             "lastSwingHigh": {
-              "timestamp": 1797336000000,
-              "price": 162.135
+              "timestamp": 1797436800000,
+              "price": 162.263
             },
             "lastSwingLow": {
               "timestamp": 1797422400000,
@@ -3527,80 +3528,106 @@
               "right": 2,
               "confirmedCandlesOnly": true
             },
-            "confirmedHighBreak": {
-              "candleOpenUTC": "2026-12-16T20:00:00.000Z",
-              "close": 162.137,
-              "level": 162.135
+            "confirmedHighBreak": null,
+            "confirmedLowBreak": {
+              "candleOpenUTC": "2026-12-17T16:00:00.000Z",
+              "close": 161.455,
+              "level": 161.823
             },
-            "confirmedLowBreak": null,
-            "confirmedTrendInvalidated": false,
+            "confirmedTrendInvalidated": true,
             "breakoutDoesNotConfirmTrendReversal": true,
             "confirmedClose": {
-              "price": 162.137,
-              "timestampUTC": "2026-12-17T00:00:00.000Z",
+              "price": 161.455,
+              "timestampUTC": "2026-12-17T20:00:00.000Z",
               "isConfirmed": true,
-              "state": "above_last_swing_high",
-              "breakoutDirection": "up",
-              "aboveLastSwingHigh": true,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "確定足終値：直近確定高値を上抜け",
-              "levelBasisClose": 162.137,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
+              "aboveLastSwingHigh": false,
+              "belowLastSwingLow": true,
+              "violatesConfirmedTrend": true,
+              "confirmedTrendInvalidated": true,
+              "label": "確定足終値：直近確定安値を下抜け／確定終値で従来トレンドの維持条件が崩れています",
+              "levelBasisClose": 161.455,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1797422400000,
-                  "price": 161.823
-                },
-                {
-                  "timestamp": 1797278400000,
-                  "price": 161.669
-                },
-                {
                   "timestamp": 1796976000000,
                   "price": 160.96
+                },
+                {
+                  "timestamp": 1796860800000,
+                  "price": 160.738
+                },
+                {
+                  "timestamp": 1796184000000,
+                  "price": 160.419
                 }
               ],
-              "remainingResistances": []
+              "remainingResistances": [
+                {
+                  "timestamp": 1796198400000,
+                  "price": 161.476
+                },
+                {
+                  "timestamp": 1796832000000,
+                  "price": 161.681
+                },
+                {
+                  "timestamp": 1796932800000,
+                  "price": 161.741
+                }
+              ]
             },
             "latestBid": {
-              "price": 162.096,
-              "timestampUTC": "2026-12-17T02:50:20.242756Z",
+              "price": 161.413,
+              "timestampUTC": "2026-12-17T22:57:39.569167Z",
               "isConfirmed": false,
-              "state": "inside_last_swing_range",
-              "breakoutDirection": null,
+              "state": "below_last_swing_low",
+              "breakoutDirection": "down",
               "aboveLastSwingHigh": false,
-              "belowLastSwingLow": false,
-              "violatesConfirmedTrend": false,
-              "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
-              "levelBasisClose": 162.137,
+              "belowLastSwingLow": true,
+              "violatesConfirmedTrend": true,
+              "confirmedTrendInvalidated": true,
+              "label": "現在Bid（未確定）：直近確定安値を下抜け／確定終値で従来トレンドの維持条件が崩れています",
+              "levelBasisClose": 161.455,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
               "supportRetestCandidates": [],
               "resistanceRetestCandidates": [],
               "remainingSupports": [
                 {
-                  "timestamp": 1797422400000,
-                  "price": 161.823
-                },
-                {
-                  "timestamp": 1797278400000,
-                  "price": 161.669
-                },
-                {
                   "timestamp": 1796976000000,
                   "price": 160.96
+                },
+                {
+                  "timestamp": 1796860800000,
+                  "price": 160.738
+                },
+                {
+                  "timestamp": 1796184000000,
+                  "price": 160.419
                 }
               ],
-              "remainingResistances": []
+              "remainingResistances": [
+                {
+                  "timestamp": 1796198400000,
+                  "price": 161.476
+                },
+                {
+                  "timestamp": 1796832000000,
+                  "price": 161.681
+                },
+                {
+                  "timestamp": 1796932800000,
+                  "price": 161.741
+                }
+              ]
             }
           },
-          "expectedCloseUTC": "2026-12-17T00:00:00.000Z",
+          "expectedCloseUTC": "2026-12-17T20:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
           "rawCount": 446,
@@ -3611,7 +3638,7 @@
           "status": "ok",
           "count": 345,
           "latestCloseUTC": "2026-12-17T00:00:00.000Z",
-          "ageHours": 2.84,
+          "ageHours": 22.96,
           "close": 162.137,
           "trend": "上昇",
           "importantHighs": [
@@ -3751,16 +3778,16 @@
               ]
             },
             "latestBid": {
-              "price": 162.096,
-              "timestampUTC": "2026-12-17T02:50:20.242756Z",
+              "price": 161.413,
+              "timestampUTC": "2026-12-17T22:57:39.569167Z",
               "isConfirmed": false,
-              "state": "above_last_swing_high",
-              "breakoutDirection": "up",
-              "aboveLastSwingHigh": true,
+              "state": "inside_last_swing_range",
+              "breakoutDirection": null,
+              "aboveLastSwingHigh": false,
               "belowLastSwingLow": false,
               "violatesConfirmedTrend": false,
               "confirmedTrendInvalidated": false,
-              "label": "現在Bid（未確定）：直近確定高値を上抜け",
+              "label": "現在Bid（未確定）：直近確定高安値の範囲内",
               "levelBasisClose": 162.137,
               "brokenResistanceCandidates": [],
               "brokenSupportCandidates": [],
@@ -3799,7 +3826,7 @@
           "expectedCloseUTC": "2026-12-17T00:00:00.000Z",
           "source": "GMO Coin Forex Public API (BID OHLC + reference BID/ASK)",
           "priceType": "BID",
-          "rawCount": 1776,
+          "rawCount": 1781,
           "rawCountBasis": "native 4hour input",
           "confirmedCount": 345
         },
@@ -3807,7 +3834,7 @@
           "status": "ok",
           "count": 57,
           "latestCloseUTC": "2026-12-14T00:00:00.000Z",
-          "ageHours": 74.84,
+          "ageHours": 94.96,
           "close": 161.397,
           "trend": "上昇",
           "importantHighs": [
@@ -3939,8 +3966,8 @@
               ]
             },
             "latestBid": {
-              "price": 162.096,
-              "timestampUTC": "2026-12-17T02:50:20.242756Z",
+              "price": 161.413,
+              "timestampUTC": "2026-12-17T22:57:39.569167Z",
               "isConfirmed": false,
               "state": "above_last_swing_high",
               "breakoutDirection": "up",
@@ -3989,66 +4016,66 @@
       "formingFrames": {
         "m15": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:19.738Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:39.246Z",
           "candles": [
             {
-              "timestamp": 1797475500000,
-              "open": 162.133,
-              "high": 162.139,
-              "low": 162.09,
-              "close": 162.096
+              "timestamp": 1797547500000,
+              "open": 161.427,
+              "high": 161.436,
+              "low": 161.409,
+              "close": 161.413
             }
           ]
         },
         "h1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:19.738Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:39.246Z",
           "candles": [
             {
-              "timestamp": 1797472800000,
-              "open": 162.112,
-              "high": 162.139,
-              "low": 162.04,
-              "close": 162.096
+              "timestamp": 1797544800000,
+              "open": 161.443,
+              "high": 161.489,
+              "low": 161.409,
+              "close": 161.413
             }
           ]
         },
         "h4": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:19.738Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:39.246Z",
           "candles": [
             {
-              "timestamp": 1797465600000,
-              "open": 162.136,
-              "high": 162.154,
-              "low": 162.005,
-              "close": 162.096
+              "timestamp": 1797537600000,
+              "open": 161.453,
+              "high": 161.52,
+              "low": 161.386,
+              "close": 161.413
             }
           ]
         },
         "d1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:19.738Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:39.246Z",
           "candles": [
             {
               "timestamp": 1797465600000,
               "open": 162.136,
-              "high": 162.154,
-              "low": 162.005,
-              "close": 162.096
+              "high": 162.187,
+              "low": 161.041,
+              "close": 161.413
             }
           ]
         },
         "w1": {
           "status": "unconfirmed",
-          "sourceFetchedUTC": "2026-12-17T02:50:19.738Z",
+          "sourceFetchedUTC": "2026-12-17T22:57:39.246Z",
           "candles": [
             {
               "timestamp": 1797206400000,
               "open": 161.397,
               "high": 162.263,
-              "low": 161.33,
-              "close": 162.096
+              "low": 161.041,
+              "close": 161.413
             }
           ]
         }
@@ -4087,94 +4114,94 @@
         "m15": {
           "symbol": "USD/JPY",
           "timeframe": "m15",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T02:45:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T22:45:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "GMOクリック証券",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.242756Z",
-          "bid": 162.096,
-          "ask": 162.101,
+          "quoteUTC": "2026-12-17T22:57:39.569167Z",
+          "bid": 161.413,
+          "ask": 161.579,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T02:45:00.000Z"
+            "2026-12-17T22:45:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 80,
           "svg": "charts/usdjpy_m15.svg",
           "png": "charts/usdjpy_m15.png",
-          "sourceSvgSha256": "9de89e88bf9e73d6583afd56dd3892047911ac91ce49ced3c72a33ad29ac811a",
-          "pngSha256": "d4eaa892f25b912e07eefd03bcc7a9c028d7fa4de20268a721282985c8ba2bd8"
+          "sourceSvgSha256": "047b8dc90f1267fc28c34cda87482bce2c29f416f2ae50d5f5b208d6dca75735",
+          "pngSha256": "bed3f9b72a0d27705cc1fd3a49cbdd8c078dcd2ff487349ced194d7696b86758"
         },
         "h1": {
           "symbol": "USD/JPY",
           "timeframe": "h1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T02:00:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T22:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "GMOクリック証券",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.242756Z",
-          "bid": 162.096,
-          "ask": 162.101,
+          "quoteUTC": "2026-12-17T22:57:39.569167Z",
+          "bid": 161.413,
+          "ask": 161.579,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T02:00:00.000Z"
+            "2026-12-17T22:00:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 72,
           "svg": "charts/usdjpy_h1.svg",
           "png": "charts/usdjpy_h1.png",
-          "sourceSvgSha256": "cbff0a1a76fc2ff5a7f17a45cbf8e728c7916e0b80406e47a4cbe46c6c604cbb",
-          "pngSha256": "82b4dac89d8cb19d7f00842e80c293163655c3257ae325b1472022eca2f6f415"
+          "sourceSvgSha256": "ebd35e13715b06475a7468569af28ea3b14f5b833b3a5d3d07f177e878edcdf8",
+          "pngSha256": "fdb32be640720263627c5222874d9228ea8786a2eea23b776a3b05e9b8fda893"
         },
         "h4": {
           "symbol": "USD/JPY",
           "timeframe": "h4",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
-          "latestCloseUTC": "2026-12-17T00:00:00.000Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
+          "latestCloseUTC": "2026-12-17T20:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "GMOクリック証券",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.242756Z",
-          "bid": 162.096,
-          "ask": 162.101,
+          "quoteUTC": "2026-12-17T22:57:39.569167Z",
+          "bid": 161.413,
+          "ask": 161.579,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
-            "2026-12-17T00:00:00.000Z"
+            "2026-12-17T20:00:00.000Z"
           ],
           "formingCount": 1,
           "layoutVersion": "clarity-v1",
           "visibleConfirmedCount": 64,
           "svg": "charts/usdjpy_h4.svg",
           "png": "charts/usdjpy_h4.png",
-          "sourceSvgSha256": "1f92a91727b29deab4ded432aa1c4f9a647be611a338656e070e7fc3bd878088",
-          "pngSha256": "87e5b89e13ad6845950065fd68baf3781afde1bcd135871c4c2ba129a48bfb48"
+          "sourceSvgSha256": "9ea3cbfcadd1e9b4c5f1ef48d6866a32da93e8cd396e3e17f1f20d59dd375bf1",
+          "pngSha256": "849baeaee049021ef59a1749ad0876e5571bd3ac3d7a810510cc4ab4a9ce0f21"
         },
         "d1": {
           "symbol": "USD/JPY",
           "timeframe": "d1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
           "latestCloseUTC": "2026-12-17T00:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "GMOクリック証券",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.242756Z",
-          "bid": 162.096,
-          "ask": 162.101,
+          "quoteUTC": "2026-12-17T22:57:39.569167Z",
+          "bid": 161.413,
+          "ask": 161.579,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
@@ -4185,22 +4212,22 @@
           "visibleConfirmedCount": 80,
           "svg": "charts/usdjpy_d1.svg",
           "png": "charts/usdjpy_d1.png",
-          "sourceSvgSha256": "faf0e8f103598a0bfc49251cb85ee0d2e41ceccfe5166cf48f36a505a783f4b1",
-          "pngSha256": "24a0e1cd033a6dc1bf062e6bc42fcd6c0624a7a49a078da263e9b849605abbd4"
+          "sourceSvgSha256": "29079d2d3f523fd3de1a2412a247f511ae909554e771fd54db17a6901844c077",
+          "pngSha256": "eeedb3a7b124581807c7b2b009057d1f41b22bf57eecebf4b3ab1db922bfc2d0"
         },
         "w1": {
           "symbol": "USD/JPY",
           "timeframe": "w1",
-          "generatedUTC": "2026-12-17T02:50:20.350Z",
+          "generatedUTC": "2026-12-17T22:57:39.675Z",
           "latestCloseUTC": "2026-12-14T00:00:00.000Z",
           "source": "GMOコイン公開参考価格",
           "account": "GMOクリック証券",
           "priceType": "BID",
           "width": 2880,
           "height": 2160,
-          "quoteUTC": "2026-12-17T02:50:20.242756Z",
-          "bid": 162.096,
-          "ask": 162.101,
+          "quoteUTC": "2026-12-17T22:57:39.569167Z",
+          "bid": 161.413,
+          "ask": 161.579,
           "liveQuoteStatus": "ok",
           "hasLiveQuote": true,
           "formingOpenUTC": [
@@ -4211,12 +4238,12 @@
           "visibleConfirmedCount": 57,
           "svg": "charts/usdjpy_w1.svg",
           "png": "charts/usdjpy_w1.png",
-          "sourceSvgSha256": "7692edb1626d6091d9f5b02b0547b299e4acdc016bb46160e14163d953f9890d",
-          "pngSha256": "40941f80cbf32eae2c48e4b9e61354ac8734f47800cdc96b89a3b4313299c579"
+          "sourceSvgSha256": "5786e1be8d92de0164a2ad7978eafd9a59b8cbce4744c893b373ff92c511ba33",
+          "pngSha256": "230f0d3107ddd8cd966fbb99aa5ee46dac466a0d9fc44adb57dc4ccb5bc13350"
         }
       }
     }
   },
   "runStatus": "success",
-  "runUrl": "https://github.com/railgun0112gaburias-boop/fx-daily-analysis/actions/runs/49962485224"
+  "runUrl": "https://github.com/railgun0112gaburias-boop/fx-daily-analysis/actions/runs/50178110075"
 }
