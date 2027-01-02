@@ -1,13 +1,13 @@
 {
-  "generatedUTC": "2027-01-01T03:16:22.785Z",
-  "runStartedUTC": "2027-01-01T03:15:30Z",
-  "runId": "53080921283",
+  "generatedUTC": "2027-01-02T01:14:59.062Z",
+  "runStartedUTC": "2027-01-02T01:14:24Z",
+  "runId": "53228022379",
   "runAttempt": "1",
-  "runUrl": "https://github.com/railgun0112gaburias-boop/fx-daily-analysis/actions/runs/53080921283",
-  "status": "market_closed",
-  "analysisOutcome": "success",
-  "reportGeneratedUTC": "2027-01-01T03:16:22.715Z",
-  "sourceCommit": "4eaf577ecb236b938854476626cd89fc951b81f6",
+  "runUrl": "https://github.com/railgun0112gaburias-boop/fx-daily-analysis/actions/runs/53228022379",
+  "status": "failed",
+  "analysisOutcome": "failure",
+  "reportGeneratedUTC": "2027-01-02T01:14:59.011Z",
+  "sourceCommit": "1b8e8c8a88c4c2f8e98f39800968a45d4d420793",
   "refreshRequest": {
     "schemaVersion": 1,
     "requestId": "morning-20261230T230335Z",
@@ -15,8 +15,24 @@
     "reason": "morning report stale/missing"
   },
   "availableFrames": 0,
-  "closedFrames": 10,
+  "closedFrames": 0,
   "chartCount": 0,
   "pngChartCount": 0,
-  "errors": []
+  "errors": [
+    "分析ステップの結果：failure。実行ログを確認してください。",
+    "ZAR/JPY: m15: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=15min&date=20270101): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "ZAR/JPY: h1: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=1hour&date=20270101): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "ZAR/JPY: h4: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=4hour&date=2027): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "ZAR/JPY: d1: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=ZAR_JPY&priceType=BID&interval=4hour&date=2027): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "ZAR/JPY: w1: daily candles missing",
+    "ZAR/JPY: ticker: 未更新/判定不可（配信通貨ペアの不一致または未取得）",
+    "ZAR/JPY: ticker fetch: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/ticker): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "USD/JPY: m15: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=15min&date=20270101): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "USD/JPY: h1: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=1hour&date=20270101): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "USD/JPY: h4: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=4hour&date=2027): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "USD/JPY: d1: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/klines?symbol=USD_JPY&priceType=BID&interval=4hour&date=2027): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]",
+    "USD/JPY: w1: daily candles missing",
+    "USD/JPY: ticker: 未更新/判定不可（配信通貨ペアの不一致または未取得）",
+    "USD/JPY: ticker fetch: GMO Coin API status 5 (https://forex-api.coin.z.com/public/v1/ticker): [{\"message_code\":\"ERR-5201\",\"message_string\":\"MAINTENANCE. Please wait for a while\"}]"
+  ]
 }
